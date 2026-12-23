@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Naufal Ramadhan | Marine digitalization, data and AI</title>
+<meta name="description" content="Marine engineer turned project manager. I put connectivity, cameras, engine data and AI to work across 60+ offshore vessels, and help build Garasi3D.">
+<meta property="og:title" content="Muhammad Naufal Ramadhan">
+<meta property="og:description" content="Marine digitalization, data and AI. Based in Indonesia.">
+<meta property="og:url" content="https://halopal.github.io/">
+<meta name="theme-color" content="#dfe8ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 14h28l-5 12H6z' fill='%23dd4a26'/><path d='M17 5h8v9h-8z' fill='%23102a33'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dfe8ea;--ink:#102a33;--soft:#42606a;--hull:#dd4a26;--deck:#2c7a5a;--sea:#0f5260;--deep:#0a3440;--foam:#e6f1f2;--mist:#a9cbd0;--w:1120px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--sky);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ffb43c;outline-offset:3px}
+h1,h2{font-stretch:118%;font-weight:750;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,78px);max-width:14ch}
+h2{font-size:clamp(29px,4vw,46px)}
+h3{font-size:21px;line-height:1.3;font-weight:700}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:600}
+nav div{display:flex;gap:24px}
+nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
+.intro{padding:44px 0 0;display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:end}
+.intro p{font-size:19px;color:var(--soft);max-width:38ch}
+/* ship */
+.scene{position:relative;margin-top:16px;overflow:hidden}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:var(--sea);opacity:.86;pointer-events:none}
+.ship{display:block;width:min(100%,1240px);margin:0 auto;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.spot{cursor:pointer}
+.spot circle{fill:#fff;stroke:var(--ink);stroke-width:3;transition:fill .2s}
+.spot text{font:700 20px Archivo,sans-serif;text-anchor:middle;fill:var(--ink)}
+.spot.on circle{fill:#ffb43c}
+.sea{background:var(--sea);color:var(--foam);padding:24px 0 96px}
+.systems{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:start}
+.tabs{display:grid}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff30;font-weight:600;font-size:19px;color:var(--mist)}
+.tabs button:focus-visible{outline:3px solid #ffb43c}
+.tabs button b{width:1.2em}
+.tabs button:hover,.tabs button[aria-selected=true]{color:#fff}
+.tabs button[aria-selected=true] b{color:#ffb43c}
+.panel{min-height:210px;padding-top:10px}
+.panel h2{margin-bottom:16px}.panel p{font-size:19px;max-width:46ch}
+/* garasi */
+.garasi{background:#f6f8f8;padding:104px 0}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.garasi p{margin:18px 0;color:var(--soft);max-width:48ch}
+.btn{display:inline-block;background:var(--hull);background:#c23c1b;color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:4px;margin:8px 18px 0 0}
+.btn:hover{background:#a53014}
+.nums{display:flex;gap:40px;margin:26px 0 18px;flex-wrap:wrap}
+.nums strong{display:block;font-size:32px;font-stretch:112%;line-height:1.1}
+.nums span{font-size:15px;color:var(--soft)}
+.note{font-size:15px}
+.draw{width:100%;height:auto}
+.also{margin-top:72px;border-top:2px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:1fr 1.6fr;gap:28px}
+.also p{margin:6px 0 10px}
+/* career */
+.log{background:var(--deep);color:var(--foam);padding:104px 0}
+.log ol{list-style:none;padding:0;margin-top:44px}
+.log li{display:grid;grid-template-columns:170px 1fr 1.35fr;gap:28px;padding:24px 0;border-top:1px solid #ffffff2b}
+.log time,.log li p{color:var(--mist)}
+.log h3 span{display:block;font-weight:400;font-size:17px;color:var(--mist)}
+.edu{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.edu p{color:var(--mist)}
+footer{background:#06232c;color:var(--foam);padding:84px 0 44px}
+footer p{margin:16px 0 22px;color:var(--mist);max-width:46ch}
+.fine{margin-top:64px;font-size:14px}
+@media(max-width:800px){
+ .intro,.systems,.two,.also,.edu{grid-template-columns:1fr;gap:28px}
+ .intro{padding-top:24px}
+ .ship{width:860px;max-width:none;margin:0}
+ .log li{grid-template-columns:1fr;gap:6px}
+ .garasi,.log{padding:72px 0}
+ .panel{order:-1;min-height:190px}
+ nav .hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <nav aria-label="Main"><a href="#top">Naufal Ramadhan</a><div><a class="hide" href="#garasi3d">Garasi3D</a><a class="hide" href="#career">Career</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
+ <div class="intro" id="top">
+  <h1>I bring offshore ships online.</h1>
+  <p>I’m Muhammad Naufal Ramadhan, a marine engineer turned project manager. I work on marine digitalization, data and AI across 60+ offshore vessels at Wintermar Offshore Marine.</p>
+ </div>
+</header>
+<main>
+<div class="scene">
+<svg class="ship" id="ship" viewBox="0 0 1240 500" role="group" aria-label="Side view of an offshore supply vessel with five numbered systems">
+ <!-- hull -->
+ <path d="M70 318H760L790 262H1168Q1150 330 1108 392L1092 455Q1088 470 1066 470H150Q118 470 104 440L70 392Z" fill="#dd4a26"/>
+ <path d="M70 392H1108L1092 455Q1088 470 1066 470H150Q118 470 104 440Z" fill="#8f2b17"/>
+ <path d="M70 318H760V306H70Z" fill="#2c7a5a"/>
+ <path d="M790 262H1168" stroke="#fff" stroke-width="7"/>
+ <g fill="#102a33"><circle cx="1096" cy="300" r="7"/><circle cx="860" cy="312" r="6"/><circle cx="900" cy="312" r="6"/><circle cx="940" cy="312" r="6"/><circle cx="980" cy="312" r="6"/></g>
+ <g fill="#102a33"><path d="M104 440l-34 4v-46h30z"/><rect x="58" y="402" width="12" height="52" rx="5"/></g>
+ <g stroke="#102a33" stroke-width="5" opacity=".35"><path d="M150 335V382M260 335V382M370 335V382M480 335V382M590 335V382M700 335V382"/></g>
+ <!-- cargo rail and cargo -->
+ <path d="M70 280H740M90 280V306M190 280V306M290 280V306M390 280V306M490 280V306M590 280V306M690 280V306" stroke="#102a33" stroke-width="4" fill="none"/>
+ <g><rect x="215" y="238" width="112" height="68" fill="#2f6f8f"/><rect x="333" y="238" width="112" height="68" fill="#e9b23f"/><rect x="274" y="170" width="112" height="68" fill="#f4f7f7"/>
+ <path d="M237 246v52M259 246v52M281 246v52M303 246v52M355 246v52M377 246v52M399 246v52M421 246v52M296 178v52M318 178v52M340 178v52M362 178v52" stroke="#102a33" stroke-opacity=".28" stroke-width="4"/></g>
+ <!-- superstructure -->
+ <path d="M800 262V196H1090L1108 262Z" fill="#fff"/><path d="M822 196V134H1052L1072 196Z" fill="#f1f5f5"/>
+ <path d="M842 134V78H1044L1066 134Z" fill="#fff"/><path d="M856 90H1036L1050 120H856Z" fill="#102a33"/>
+ <path d="M896 90v30M940 90v30M984 90v30M1022 90v30" stroke="#fff" stroke-width="5"/>
+ <path d="M836 78H1050" stroke="#dd4a26" stroke-width="8"/>
+ <g fill="#102a33"><rect x="850" y="154" width="24" height="20" rx="4"/><rect x="894" y="154" width="24" height="20" rx="4"/><rect x="938" y="154" width="24" height="20" rx="4"/><rect x="982" y="154" width="24" height="20" rx="4"/><rect x="830" y="218" width="24" height="20" rx="4"/><rect x="874" y="218" width="24" height="20" rx="4"/><rect x="1006" y="218" width="24" height="20" rx="4"/></g>
+ <rect x="770" y="122" width="38" height="140" fill="#dd4a26"/><rect x="770" y="122" width="38" height="16" fill="#102a33"/>
+ <!-- mast -->
+ <path d="M930 74V14M906 38H954M914 26H946" stroke="#102a33" stroke-width="6"/><path d="M996 74V62" stroke="#102a33" stroke-width="6"/><rect x="968" y="50" width="58" height="12" rx="4" fill="#fff" stroke="#102a33" stroke-width="4"/>
+ <!-- camera and engine -->
+ <path d="M740 306V206H716" stroke="#102a33" stroke-width="6" fill="none"/><path d="M684 198h34v20h-34l-8 6v-32z" fill="#102a33"/>
+ <g fill="#ffd9cc" stroke="#102a33" stroke-width="4"><rect x="560" y="346" width="130" height="40"/><path d="M574 346v-16h20v16M604 346v-16h20v16M634 346v-16h20v16"/></g>
+ <g id="spots"></g>
+</svg>
+</div>
+<section class="sea"><div class="wrap systems">
+ <div class="tabs" role="tablist" aria-label="Ship systems" id="tabs"></div>
+ <div class="panel" role="tabpanel" id="panel" aria-live="polite"><h2 id="pt">Satellite internet</h2><p id="pp">Moving vessels to Starlink, so crews and shore teams work on the same connection.</p></div>
+</div></section>
+
+<section class="garasi" id="garasi3d"><div class="wrap">
+ <div class="two">
+  <div>
+   <h2>Garasi3D: from idea to production files</h2>
+   <p>Bring a photo, a sketch or a broken part. Garasi3D returns a 3D model at real size, technical drawings and a parts list that a workshop can use.</p>
+   <p>I’ve worked on it since 2022: the online store, pricing, partnerships and digital systems.</p>
+   <div class="nums"><div><strong>~800</strong><span>vehicle models</span></div><div><strong>2,213</strong><span>customers</span></div><div><strong>4,283</strong><span>purchases</span></div></div>
+   <p class="note">Figures from garasi3d.com, 23 December 2026.</p>
+   <a class="btn" href="https://garasi3d.com">Visit garasi3d.com</a>
+  </div>
+  <svg class="draw" viewBox="0 0 640 400" role="img" aria-label="Technical side view of a small van with dimension lines">
+   <g fill="none" stroke="#102a33" stroke-width="3" stroke-linejoin="round">
+    <path d="M70 268V122Q70 92 100 92H420Q444 92 458 112L506 178L556 194Q574 200 574 220V268H524A44 44 0 0 0 436 268H206A44 44 0 0 0 118 268Z" fill="#fff"/>
+    <path d="M396 114H424Q434 114 440 122L478 178H396ZM96 114H230V178H96ZM248 114H378V178H248Z" fill="#dfe8ea"/>
+    <path d="M388 92V268M240 92V268M70 206H574M404 220H430M256 220H282"/>
+    <circle cx="162" cy="268" r="34" fill="#fff"/><circle cx="162" cy="268" r="15"/><circle cx="480" cy="268" r="34" fill="#fff"/><circle cx="480" cy="268" r="15"/>
+   </g>
+   <g stroke="#c23c1b" stroke-width="2" fill="none"><path d="M162 268V350M480 268V350M162 340H480M70 290V384M574 280V384M70 374H574M60 92H22M100 302H22M32 92V302"/><path d="M172 335l-10 5 10 5M470 335l10 5-10 5M80 369l-10 5 10 5M564 369l10 5-10 5M27 102l5-10 5 10M27 292l5 10 5-10"/></g>
+   <g fill="#c23c1b" font-family="Archivo,sans-serif" font-size="17" font-weight="600" text-anchor="middle"><text x="321" y="332">wheelbase</text><text x="321" y="394">overall length</text><text transform="translate(20 197) rotate(-90)">height</text></g>
+  </svg>
+ </div>
+ <div class="also"><h3>AI for project work</h3><div><p>Kerja Beres Pakai AI is my kit for turning messy WhatsApp notes and meeting minutes into a one-page project report. It’s in Indonesian and launching soon.</p><a href="https://halopal.myscalev.com/kelas-ai">See what’s inside</a></div></div>
+</div></section>
+
+<section class="log" id="career"><div class="wrap">
+ <h2>From engine rooms to project rooms</h2>
+ <ol>
+  <li><time>2025 to now</time><h3>Project Management Office<span>Wintermar Offshore Marine</span></h3><p>Technology projects across 60+ offshore vessels: engine monitoring, Starlink, CCTV and digital operations.</p></li>
+  <li><time>2022 to now</time><h3>Project Specialist<span>Garasi3D</span></h3><p>Online store, pricing, creator partnerships and customer retention.</p></li>
+  <li><time>2023 to 2024</time><h3>Project Analyst, Trade Relations<span>ITPC Sydney</span></h3><p>Market intelligence and trade events between Australia and Indonesia, including the Melbourne International Coffee Expo.</p></li>
+  <li><time>2021 to 2022</time><h3>Product and Project Manager<span>Yukbisnis Indonesia</span></h3><p>Led a team of 8 building a warehouse management system, and ran operations across 7 warehouses.</p></li>
+  <li><time>2019 to 2020</time><h3>Project Officer<span>Djakarta Lloyd</span></h3><p>Coordinated coal shipments from freight cost to final billing, six a month.</p></li>
+  <li><time>2017 to 2019</time><h3>Marine engineering internships and research<span>Janata Marina Indah, Pertamina Shipping, ITS</span></h3><p>Shipyard repair, planned maintenance, and a reliability-centered maintenance study of a tanker’s cargo oil pump.</p></li>
+ </ol>
+ <div class="edu"><div><h3>Master of Project Management</h3><p>University of Sydney, LPDP scholar</p></div><div><h3>Marine Engineering</h3><p>Institut Teknologi Sepuluh Nopember (ITS), Surabaya</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><h2>Working on ships, data or AI?</h2><p>I’m happy to compare notes. LinkedIn is the quickest way to reach me, in English or Bahasa Indonesia.</p><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Message me on LinkedIn</a><p class="fine">© 2026 Muhammad Naufal Ramadhan. Personal site; views are my own.</p></div></footer>
+<script>
+const S=[
+["Satellite internet","Moving vessels to Starlink, so crews and shore teams work on the same connection.",1066,40],
+["CCTV","Getting cameras installed and working on deck, from vendor coordination through to rollout.",660,166],
+["Engine monitoring","Bringing readings from different engine makers into one view, so problems on board can be seen from shore.",526,362],
+["Fleet data","Turning daily vessel records into dashboards and checks that help people decide.",1112,166],
+["AI at work","Using AI for the slow parts of project work: messy notes in, a clear report out, with a person checking it.",800,60]];
+const $=i=>document.getElementById(i),ns="http://www.w3.org/2000/svg",ship=$("ship");let cur=0;
+S.forEach((s,i)=>{
+ const g=document.createElementNS(ns,"g");g.setAttribute("class","spot");
+ g.innerHTML=`<circle cx="${s[2]}" cy="${s[3]}" r="21"/><text x="${s[2]}" y="${s[3]+7}">${i+1}</text>`;
+ g.onclick=()=>pick(i);$("spots").append(g);
+ const b=document.createElement("button");b.setAttribute("role","tab");b.id="t"+i;b.setAttribute("aria-controls","panel");b.innerHTML=`<b>${i+1}</b>${s[0]}`;
+ b.onclick=()=>pick(i);
+ b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+S.length)%S.length);$("t"+cur).focus()}};
+ $("tabs").append(b)});
+function pan(){const v=ship.parentNode.clientWidth,w=ship.clientWidth;ship.style.transform=w>v?`translateX(${Math.max(v-w,Math.min(0,v/2-S[cur][2]*w/1240))}px)`:""}
+function pick(i){cur=i;$("pt").textContent=S[i][0];$("pp").textContent=S[i][1];$("panel").setAttribute("aria-labelledby","t"+i);
+ document.querySelectorAll(".spot").forEach((g,j)=>g.classList.toggle("on",j==i));
+ [...$("tabs").children].forEach((b,j)=>{b.setAttribute("aria-selected",j==i);b.tabIndex=j==i?0:-1});pan()}
+addEventListener("resize",pan);pick(0);
+</script>
+</body>
+</html>
