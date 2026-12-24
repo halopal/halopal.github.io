@@ -159,7 +159,12 @@ nav.on{background:#071325;padding-block:9px}
 .fill{position:absolute;top:19px;left:0;border-top:2px solid var(--glow);width:20px}
 .knob{position:absolute;left:0;will-change:transform;top:0;width:40px;height:40px;border-radius:50%;background:var(--sig);display:grid;place-items:center}.knob svg{width:20px;height:20px}
 .rail input{position:absolute;left:0;top:0;width:calc(80% + 40px);height:40px;margin:0;opacity:0;pointer-events:none}
-.hp{display:none}
+.hp,.hn,.caps,.ctl{display:none}
+.caps{overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}.capt{display:flex;will-change:transform}.capt p{flex:0 0 100%;min-width:0;color:var(--pale);font-size:16px;line-height:1.42;text-wrap:pretty}.capt small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--glow)}.capt b{display:flex;justify-content:space-between;align-items:baseline;color:#fff;font-size:20px;font-weight:620;letter-spacing:-.02em;line-height:1.3}
+.ctl{position:sticky;bottom:0;z-index:3;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#07132500,#071325 14px)}
+.ctl button{all:unset;box-sizing:border-box;cursor:pointer;height:50px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#fff;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .12s,background .2s,opacity .2s}.ctl button:active{transform:scale(.97)}.ctl button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}.ctl svg{width:20px;height:20px;flex:none}
+.ctl .bk{width:50px;border:1.5px solid #ffffff4d}.ctl .bk:disabled{opacity:.35;pointer-events:none}.ctl .nx{min-width:176px;padding:0 13px 0 18px;justify-content:space-between;gap:8px;background:var(--sig);font-size:16px;white-space:nowrap}.nx b{font-weight:640}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:4px;background:#ffffff4d;transition:width .25s,background .25s}.dots i.on{width:20px;background:var(--glow)}
 .rail:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
 .st{grid-template-columns:repeat(5,1fr);margin:0;height:auto}
 .st button{border:0;padding:6px 22px 0 0}.st button b{opacity:.75}.st button[aria-pressed=true] b,.st button:hover b{opacity:1}
@@ -198,20 +203,21 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  .o .nm{display:none}.o text{font-size:46px}
  .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:12px;padding-bottom:20px}
  .tabs button{padding:10px 0 14px}.tabs b{font-size:17px}.tabs span{max-width:32ch;font-size:15px}
- .pm{display:flex;flex-direction:column;margin-top:14px}.rail{margin-top:0}
+ .pm{display:flex;flex-direction:column;margin-top:14px}.rail{margin-top:12px}
  .top{gap:16px}.pick{width:100%}.pick button{flex:1;padding:11px 6px}.gx{padding:14px 16px;gap:8px}.gx dt{font-size:17px}.tk i{display:none}.tk div{display:block}.lb{font-size:14px}.fr1 ul{gap:14px}.fr1 dl{gap:18px}
- .board{order:4;height:400px;margin-top:14px}.lay{grid-template-columns:1.15fr 1fr}.pn{padding:16px 18px}.pc{padding:0}.sh{inset:22px 34px 16px 16px}.tb span{display:none}
+ .board{height:clamp(332px,calc(100svh - 160px),400px)}.lay{grid-template-columns:1.15fr 1fr}.pn{padding:16px 18px}.pc{padding:0}.sh{inset:22px 34px 16px 16px}.tb span{display:none}
  .st{grid-template-columns:repeat(5,1fr);column-gap:0;padding:0;margin:0}.st button{padding:4px 0 0;min-height:44px}.st span{display:none}.st b{font-size:15px}
  .now{display:block;color:var(--pale);text-wrap:pretty}
  .ex{gap:24px}.ex h3{font-size:20px}
 }
 @media(hover:none){.hm{display:none}.hp{display:inline}}
 @media(max-width:640px){
+ .caps{display:block;order:-1;margin-bottom:12px}.ctl{display:flex}.rail,.st.tabs,.now{display:none!important}.hp,.hm{display:none!important}.hn{display:inline}.tb{display:none}
  .ship{width:168vw;margin-left:-66vw}
  .ship[data-s="2"]{transform:translateX(9vw)}.ship[data-s="3"]{transform:translateX(24vw)}
  .o text{font-size:58px}
  .name{font-size:10vw}.tag{font-size:max(20px,5.9vw)}.btn,.txt{white-space:nowrap}.side img{width:calc(100% + 34px);max-width:none;margin:4px -17px -6px}.pick span{display:none}.wide,.ex{grid-template-columns:1fr}.wide{gap:16px}.wide img{aspect-ratio:2.3}
- .board{height:auto;display:grid}.sy{position:relative;inset:auto;grid-area:1/1;min-width:0;display:grid}.lay.paper,.lay.dark{grid-template-rows:1fr 316px}.edge{z-index:1}.z.ves{padding-top:38px}.lb:not(.kp){font-size:14px}.dl svg{width:128px}.dls{gap:4px}.bc{flex-basis:84px}.hb{gap:6px}.gx .big{margin-top:-4px}.lay{position:relative;grid-template-columns:1fr;grid-template-rows:auto 316px}.dark{position:absolute}
+ .board{height:auto;display:grid}.sy{position:relative;inset:auto;grid-area:1/1;min-width:0;display:grid}.lay.paper,.lay.dark{grid-template-rows:1fr 294px}.edge{z-index:1}.z.ves{padding:12px 0 6px}.lb:not(.kp){font-size:14px}.dl svg{width:128px}.dls{gap:4px}.bc{flex-basis:84px}.hb{gap:6px}.gx .big{margin-top:-6px}.gx{padding:12px 16px 9px!important;gap:5px!important}.hb{gap:4px!important}.gx dl{padding-top:8px}.lay{position:relative;grid-template-columns:1fr;grid-template-rows:auto 316px}.dark{position:absolute}
  .ves{container-type:normal;padding:10px 0 4px}.fr{width:100%}.tb{left:16px;top:12px}
  .out{border:0;border-top:1px solid #0e1d381f}.pn{padding:12px 16px 10px}.pc{padding:0}.sh{inset:20px 32px 12px 12px}.sh.fr1{padding:14px 16px}
  .pa ol{margin-top:4px}.pa li{font-size:15px}.fr1 dl{gap:20px;margin-top:6px}.fr1 dt{font-size:26px}.mini{margin:8px 0}.fr1 ul{gap:16px;font-size:14.5px}
@@ -260,8 +266,9 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  </div>
 </section>
 <section class="work" id="work">
- <div class="top"><div><h2>From requirement to live system.</h2><p>Three vessel systems, one delivery method. <span class="hm">Drag the handle</span><span class="hp">Swipe</span> to follow each stage.</p></div><div class="pick" id="pick" role="group" aria-label="Choose a system"><button aria-pressed="true">Surveillance</button><button aria-pressed="false">Engine<span> monitoring</span></button><button aria-pressed="false">Fuel<span> monitoring</span></button></div></div>
+ <div class="top"><div><h2>From requirement to live system.</h2><p>Three vessel systems, one delivery method. <span class="hm">Drag the handle</span><span class="hp">Swipe</span><span class="hn">Swipe or tap Next</span> to follow each stage.</p></div><div class="pick" id="pick" role="group" aria-label="Choose a system"><button aria-pressed="true">Surveillance</button><button aria-pressed="false">Engine<span> monitoring</span></button><button aria-pressed="false">Fuel<span> monitoring</span></button></div></div>
  <div class="pm" id="pm">
+  <div class="caps"><div class="capt" id="capt"></div></div>
   <div class="board">
    <div class="sy on" data-n="0">
    <div class="lay paper">
@@ -312,6 +319,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
   </div>
   <div class="rail"><div class="fill"></div><div class="knob" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg></div><input type="range" min="0" max="4" step="0.01" value="0" id="pt" aria-label="Project stage" aria-valuetext="Scope"></div>
   <div class="tabs st" id="st" role="group" aria-label="Project stages"><button aria-pressed="true"><b>Scope</b><span>Turn a fleet standard into a requirement for every room.</span></button><button aria-pressed="false"><b>Assess</b><span>Test it against the existing design. Keep what works, name the gaps.</span></button><button aria-pressed="false"><b>Design</b><span>Place each camera and route every cable to one console.</span></button><button aria-pressed="false"><b>Align</b><span>One report that owner, yard and vendor can decide on.</span></button><button aria-pressed="false"><b>Go live</b><span>Install, commission and hand over. Every space on one screen.</span></button></div>
+  <div class="ctl" id="ctl"><button class="bk" aria-label="Previous stage"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button class="nx"><span>Next: <b>Assess</b></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div>
   <p class="now" id="now">Turn a fleet standard into a requirement for every room.</p>
  </div>
  <article class="wide"><img src="work-bridge.jpg" loading="lazy" alt="Cutaway of a vessel bridge and officer deck, screens lit at dusk"><div><h3>Fleet digitalization</h3><p>One technology programme across 60+ vessels at Wintermar Offshore Marine, from connectivity to daily operations.</p></div></article>
@@ -364,19 +372,24 @@ const sy=[...pm.querySelectorAll(".sy")],rail=pm.querySelector(".rail"),board=pm
 /* the knob tracks the finger exactly; the content leans towards whole stages, so nothing rests half way */
 const lean=t=>{const n=Math.floor(t),x=t-n;return n+x*.35+x*x*(3-2*x)*.65};
 /* touch only the few elements each value drives, and only when it changes */
+const COPY=[["Turn a fleet standard into a requirement for every room.","Test it against the existing design. Keep what works, name the gaps.","Place each camera and route every cable to one console.","One report that owner, yard and vendor can decide on.","Install, commission and hand over. Every space on one screen."],["List every signal the ship and shore teams rely on.","Read what is already on board. Add only what is missing.","Tap each system without touching its controls. One gateway.","One integration design for owner, crew and vendor.","Validate, commission and hand over. The whole plant in one view."],["Follow the fuel from storage tank to engine.","Check what is measured today, and where fuel goes unmetered.","Meter supply and return. The difference is what was burned.","One metering plan that owner, crew and vendor can decide on.","Commission and reconcile. Meters and tanks tell one story."]];
 const knob=pm.querySelector(".knob"),fill=pm.querySelector(".fill");
 sy.forEach(y=>{const q=c=>[...y.querySelectorAll(c)];y.m={a:q(".paper .fr>svg,.pa ol"),d:q(".paper .fr>svg,.nu,.tb,.lb.nw,.pb svg"),r:q(".pc"),l:q(".dark")};y.p=q(".pn");y.w=q(".paper")[0];y.k=q(".dark")[0];y.c={}});
 function paint(y,k,v){if(y.c[k]===v)return;y.c[k]=v;if(k==="s"){y.p.forEach((e,i)=>{e.style.transform=`translate3d(${(i-v)*100}%,0,0)`;e.style.visibility=Math.abs(i-v)<1?"":"hidden"});return}
  y.m[k].forEach(e=>e.style.setProperty("--"+k,v));if(k==="l"){y.w.style.clipPath=`inset(0 ${v*100}% 0 0)`;y.k.style.clipPath=`inset(0 0 0 ${(1-v)*100}%)`;y.classList.toggle("lv",v>0)}}
-function put(t){T=t;const w=rail.offsetWidth*.2*t,e=lean(t),l=cl(e-3);knob.style.transform=`translate3d(${w}px,0,0)`;fill.style.width=w+20+"px";
+const small=matchMedia("(max-width:640px)"),capt=document.getElementById("capt"),ctl=document.getElementById("ctl"),bk=ctl.querySelector(".bk"),nx=ctl.querySelector(".nx"),dots=[...ctl.querySelectorAll("i")],NAME=sb.map(b=>b.querySelector("b").textContent),SYS=["Surveillance","Engine","Fuel"],LONG=["Surveillance","Engine monitoring","Fuel monitoring"];let goal=0;
+const caps=i=>capt.innerHTML=NAME.map((n,k)=>`<p><b>${n}<small>${LONG[i]}</small></b>${COPY[i][k]}</p>`).join("");
+/* buttons answer to where we are heading, not to where the animation is */
+function aim(n){goal=n;const i=sy.indexOf(cur);dots.forEach((d,k)=>d.classList.toggle("on",k===n));bk.disabled=!n;nx.firstElementChild.innerHTML=n<4?`Next: <b>${NAME[n+1]}</b>`:i<2?`Next: <b>${SYS[i+1]}</b>`:"<b>Start again</b>"}
+function put(t){T=t;capt.style.transform=`translate3d(${-lean(t)*100}%,0,0)`;const w=rail.offsetWidth*.2*t,e=lean(t),l=cl(e-3);knob.style.transform=`translate3d(${w}px,0,0)`;fill.style.width=w+20+"px";
  paint(cur,"a",cl(e));paint(cur,"d",cl(e-1));paint(cur,"r",cl(e-2));paint(cur,"s",cl(e-1)+cl(e-2));paint(cur,"l",l);edge.style.setProperty("--l",l);pt.value=t;
  const n=Math.round(t);if(sb[n].getAttribute("aria-pressed")!=="true"){sb.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));now.textContent=sb[n].querySelector("span").textContent;pt.setAttribute("aria-valuetext",sb[n].querySelector("b").textContent)}}
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function glide(to,ms,then,snap){cancelAnimationFrame(raf);if(calm){put(to);then&&then();return}const from=T;let t0;const f=q=>{t0??=q;const k=Math.min(1,(q-t0)/ms),e=snap?1-Math.pow(1-k,3):k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;put(from+(to-from)*e);k<1?raf=requestAnimationFrame(f):then&&then()};raf=requestAnimationFrame(f)}
+function glide(to,ms,then,snap){aim(to);cancelAnimationFrame(raf);if(calm){put(to);then&&then();return}const from=T;let t0;const f=q=>{t0??=q;const k=Math.min(1,(q-t0)/ms),e=snap?1-Math.pow(1-k,3):k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;put(from+(to-from)*e);k<1?raf=requestAnimationFrame(f):then&&then()};raf=requestAnimationFrame(f)}
 const stop=()=>{idle=0;clearTimeout(auto);cancelAnimationFrame(raf)};
 pt.addEventListener("input",()=>{stop();put(+pt.value)});
 /* one drag routine for the rail (one stage per mark) and the board (one stage per swipe) */
-const drag=(el,step,opt)=>{let d=null,q=0;const flush=()=>{q=0;d&&put(d.v)};
+const drag=(el,step,opt)=>{let d=null,q=0;const flush=()=>{q=0;if(d){put(d.v);aim(Math.round(d.v))}};
  el.addEventListener("pointerdown",e=>{if(e.button||(opt.swipe&&e.pointerType==="mouse"))return;if(!opt.swipe){stop();el.setPointerCapture(e.pointerId)}d={x:e.clientX,t:T,v:T,on:0,px:e.clientX,pt:e.timeStamp,s:0}});
  el.addEventListener("pointermove",e=>{if(!d)return;let m=e.clientX-d.x;if(!d.on){if(Math.abs(m)<(opt.swipe?9:3))return;d.on=1;d.x=e.clientX;if(opt.swipe){stop();d.t=d.v=T;d.home=Math.round(T);el.setPointerCapture(e.pointerId)}return}
   const u=(opt.swipe?-1:1)/step(),dt=e.timeStamp-d.pt;if(dt>0){d.s=d.s*.4+(e.clientX-d.px)*u/dt*.6;d.px=e.clientX;d.pt=e.timeStamp}
@@ -385,16 +398,18 @@ const drag=(el,step,opt)=>{let d=null,q=0;const flush=()=>{q=0;d&&put(d.v)};
   let n;if(opt.swipe){const m=k.v-k.home;n=clamp(k.home+(Math.abs(m)>.22||Math.abs(k.s)>.0011?Math.sign(Math.abs(k.s)>.0011?k.s:m):0),0,4)}else n=clamp(Math.round(k.v+clamp(k.s*110,-.45,.45)),0,4);
   put(k.v);glide(n,opt.swipe?340:260,0,1)};
  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)};
-drag(rail,()=>rail.offsetWidth*.2,{});drag(board,()=>board.offsetWidth*.82,{swipe:1});
+drag(rail,()=>rail.offsetWidth*.2,{});drag(board,()=>board.offsetWidth*.82,{swipe:1});drag(pm.querySelector(".caps"),()=>board.offsetWidth*.82,{swipe:1});
 pt.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();stop();glide(Math.min(4,Math.max(0,Math.round(T)+d)),500)}});
 sb.forEach((b,i)=>b.onclick=()=>{stop();glide(i,420+160*Math.abs(i-T))});
-const COPY=[["Turn a fleet standard into a requirement for every room.","Test it against the existing design. Keep what works, name the gaps.","Place each camera and route every cable to one console.","One report that owner, yard and vendor can decide on.","Install, commission and hand over. Every space on one screen."],["List every signal the ship and shore teams rely on.","Read what is already on board. Add only what is missing.","Tap each system without touching its controls. One gateway.","One integration design for owner, crew and vendor.","Validate, commission and hand over. The whole plant in one view."],["Follow the fuel from storage tank to engine.","Check what is measured today, and where fuel goes unmetered.","Meter supply and return. The difference is what was burned.","One metering plan that owner, crew and vendor can decide on.","Commission and reconcile. Meters and tanks tell one story."]],pick=[...document.querySelectorAll("#pick button")];
-const play=()=>{idle=1;const step=n=>{auto=setTimeout(()=>idle&&glide(n,1300,()=>n<4&&step(n+1)),n===1?1100:1900)};step(1)};
+const pick=[...document.querySelectorAll("#pick button")];
+const play=()=>{if(small.matches)return;idle=1;const step=n=>{auto=setTimeout(()=>idle&&glide(n,1300,()=>n<4&&step(n+1)),n===1?1100:1900)};step(1)};
 pick.forEach((b,i)=>b.onclick=()=>{if(b.getAttribute("aria-pressed")==="true")return;stop();seen.disconnect();
  pick.forEach((p,j)=>p.setAttribute("aria-pressed",i===j));sy.forEach((e,j)=>e.classList.toggle("on",i===j));
  sb.forEach((e,j)=>e.querySelector("span").textContent=COPY[i][j]);
- cur=sy[i];cur.querySelectorAll(".dark img").forEach(m=>{m.loading="eager";m.decode().catch(()=>{})});if(calm){put(T);now.textContent=COPY[i][Math.round(T)];return}put(0);now.textContent=COPY[i][0];play()});
-put(0);addEventListener("resize",()=>put(T));new IntersectionObserver(e=>board.classList.toggle("off",!e[0].isIntersecting)).observe(board);
+ cur=sy[i];cur.querySelectorAll(".dark img").forEach(m=>{m.loading="eager";m.decode().catch(()=>{})});caps(i);if(calm&&!small.matches){aim(Math.round(T));put(T);now.textContent=COPY[i][Math.round(T)];return}aim(0);put(0);now.textContent=COPY[i][0];play()});
+caps(0);aim(0);put(0);addEventListener("resize",()=>put(T));
+nx.onclick=()=>{stop();if(goal<4)glide(goal+1,430,0,1);else pick[(sy.indexOf(cur)+1)%3].click()};bk.onclick=()=>{stop();glide(Math.max(0,goal-1),430,0,1)};
+new IntersectionObserver(e=>board.classList.toggle("off",!e[0].isIntersecting)).observe(board);
 const seen=new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();play()},{threshold:.55});if(!calm)seen.observe(pm.querySelector(".board"));
 const tag=k=>pm.querySelector(`[data-t="${k}"]`),rnd=n=>Math.round((Math.random()*2-1)*n);
 if(!calm)setInterval(()=>{if(T<3.5||document.hidden)return;pm.querySelectorAll("[data-j]").forEach((e,i)=>{const v=+e.dataset.j+rnd(3);e.textContent=tag("j"+i).textContent=v;e.previousElementSibling.lastElementChild.style.setProperty("--v",v/10)});
