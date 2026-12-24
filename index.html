@@ -46,7 +46,7 @@ nav div{display:flex;gap:28px}
 .bar{position:absolute;top:60%;bottom:-1%;left:var(--w);width:0;border-left:1.5px solid var(--glow);transition:opacity .3s}
 .bar i{position:absolute;left:-21px;bottom:-1%;width:40px;height:40px;border-radius:50%;background:var(--sig);display:grid;place-items:center}
 .bar svg{position:static;width:20px;height:20px}
-.ship input{position:absolute;inset:auto 0 0;width:100%;height:44%;opacity:0;cursor:ew-resize;margin:0;z-index:4}
+.ship input{position:absolute;inset:auto 0 0;width:100%;height:44%;opacity:0;cursor:ew-resize;margin:0;z-index:4;touch-action:pan-y}
 .ship input:focus-visible~.bar i{outline:3px solid #fff;outline-offset:3px}
 .b,.s,.o{opacity:0}
 .sys .a0,.sys .a1,.sys .bar{opacity:0}.sys input{pointer-events:none}
@@ -56,10 +56,10 @@ nav div{display:flex;gap:28px}
 .o .fl{fill:#ff7a3330;stroke:none}
 .o .run{stroke-width:9;stroke-dasharray:1 119;animation:run 1.6s linear infinite}
 .o circle{fill:var(--glow);stroke:#071325;stroke-width:4}
-.o text{font:600 30px Mona,sans-serif;fill:#fff;letter-spacing:-.01em}
+.o text{font:600 30px Mona,sans-serif;fill:#fff;letter-spacing:-.01em;paint-order:stroke;stroke:#0a1a30;stroke-width:9px;stroke-linejoin:round}
 @keyframes run{to{stroke-dashoffset:-120}}
 .tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad);height:128px}
-.tabs button{all:unset;box-sizing:border-box;cursor:pointer;border-top:1.5px solid #ffffff3d;padding:13px 26px 0 0;transition:border-color .25s}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;-webkit-tap-highlight-color:transparent;border-top:1.5px solid #ffffff3d;padding:13px 26px 0 0;transition:border-color .25s}
 .tabs button:hover,.tabs button[aria-pressed=true]{border-color:var(--glow)}
 .tabs button:focus-visible{outline:3px solid var(--glow);outline-offset:-3px}
 .tabs b{display:block;font-weight:600;font-size:18px}
@@ -111,7 +111,7 @@ nav div{display:flex;gap:28px}
 .fr1 small{font-size:14px;color:var(--gap);font-weight:600}.fr1 h3{font-size:22px;letter-spacing:-.02em}
 .fr1 dl{display:flex;gap:26px;margin-top:10px}.fr1 dt{font-size:30px;line-height:1.05;font-weight:560;letter-spacing:-.03em}.fr1 dd{margin:0;font-size:14px;color:#4a5a70}
 .mini{flex:1;min-height:0;position:relative;margin:10px 0;background:#eef2f5;border-radius:3px;overflow:hidden}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.18)}
-.fr1 ul{list-style:none;padding:0;display:flex;gap:22px;font-size:15px;font-weight:560}
+.fr1 li{white-space:nowrap}.fr1 ul{list-style:none;padding:0;display:flex;gap:22px;font-size:15px;font-weight:560}
 .fr1 li::before{content:"";display:inline-block;width:11px;height:6px;border:solid var(--cov);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-3px);margin-right:9px}
 .feeds{position:absolute;inset:14px;display:grid;grid-template:repeat(3,1fr)/1fr 1fr;gap:8px}
 .feeds figure{position:relative;margin:0;border-radius:4px;overflow:hidden;background:#040b16}
@@ -121,11 +121,12 @@ nav div{display:flex;gap:28px}
 .rail::before{content:"";position:absolute;inset:19px 0 auto;border-top:1.5px solid #ffffff3d}
 .fill{position:absolute;top:19px;left:0;border-top:2px solid var(--glow);width:calc(var(--t)*20% + 20px)}
 .knob{position:absolute;left:calc(var(--t)*20%);top:0;width:40px;height:40px;border-radius:50%;background:var(--sig);display:grid;place-items:center}.knob svg{width:20px;height:20px}
-.rail input{position:absolute;left:0;top:0;width:calc(80% + 40px);height:40px;margin:0;opacity:0;cursor:ew-resize}
+.rail input{position:absolute;left:0;top:0;width:calc(80% + 40px);height:40px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .rail:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
 .st{grid-template-columns:repeat(5,1fr);margin:0;height:auto}
 .st button{border:0;padding:6px 22px 0 0}.st button b{opacity:.75}.st button[aria-pressed=true] b,.st button:hover b{opacity:1}
 .now{display:none}
+.pb .nar{display:none}.pb .nar text{font-size:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(24px,2.6vw,44px);margin-top:clamp(44px,4.6vw,72px)}
 .two img{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;object-position:50% 62%;border-radius:6px}
 .two h3{margin-top:15px}.two p{color:var(--pale);margin-top:4px;max-width:58ch}
@@ -142,20 +143,36 @@ nav div{display:flex;gap:28px}
 footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad) 24px;overflow:hidden}
 .end{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
 .end p{color:var(--pale);margin-top:12px;max-width:44ch}
-.fine{border-top:1px solid #ffffff2b;padding-top:16px;margin-top:clamp(40px,4.4vw,68px);font-size:14px;color:var(--pale);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.fine{border-top:1px solid #ffffff2b;padding-top:16px;margin-top:clamp(40px,4.4vw,68px);font-size:14px;text-wrap:pretty;color:var(--pale);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:1180px){.pb .wid{display:none}.pb .nar{display:block}}
 @media(max-width:900px){
- nav div a:not(:last-child){display:none}
+ nav{padding-block:14px}nav a{padding:10px 0}nav div a:not(:last-child){display:none}
  .hero{height:auto;max-height:none;min-height:0;display:block}
- .say{padding-top:88px}.say p{width:auto}
- .ship{position:relative;inset:auto;width:172vw;margin:10px 0 0 -68vw;transition:transform .6s cubic-bezier(.2,.8,.2,1);--w:60%}
+ .say{padding-top:80px}.say p{width:auto}
+ .ship{position:relative;inset:auto;width:126vw;margin:0 0 0 -28vw;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
  .ship .sea{top:-130%;height:268%;object-fit:cover;object-position:50% 100%}
- .ship[data-s="2"]{transform:translateX(12vw)}.ship[data-s="3"]{transform:translateX(24vw)}
- .o text{display:none}
- .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:12px;padding-bottom:26px}
- .tabs button{padding:10px 0 16px}.tabs b{font-size:17px}.tabs span{max-width:none;font-size:15px}
+ .o .nm{display:none}.o text{font-size:46px}
+ .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:12px;padding-bottom:20px}
+ .tabs button{padding:10px 0 14px}.tabs b{font-size:17px}.tabs span{max-width:32ch;font-size:15px}
+ .pm{display:flex;flex-direction:column;margin-top:14px}.rail{margin-top:0}
+ .board{order:4;height:390px;margin-top:14px}.lay{grid-template-columns:1.15fr 1fr}.pn{padding:16px 18px}.pc{padding:0}.sh{inset:22px 34px 16px 16px}.tb span{display:none}
+ .st{grid-template-columns:repeat(5,1fr);column-gap:0;padding:0;margin:0}.st button{padding:4px 0 0;min-height:44px}.st span{display:none}.st b{font-size:15px}
+ .now{display:block;color:var(--pale);text-wrap:pretty}
+ .ex{gap:24px}.ex h3{font-size:20px}
+}
+@media(max-width:640px){
+ .ship{width:168vw;margin-left:-66vw}
+ .ship[data-s="2"]{transform:translateX(9vw)}.ship[data-s="3"]{transform:translateX(24vw)}
+ .o text{font-size:58px}
  .two,.ex{grid-template-columns:1fr}
- .board{height:auto}.lay{position:relative;grid-template-columns:1fr;grid-template-rows:auto 346px}.dark{position:absolute}.ves{container-type:normal;padding:44px 0 6px}.fr{width:100%}.tb{left:16px;top:12px}.tb span{display:none}.out{border:0;border-top:1px solid #0e1d381f}.pn{padding:14px 16px}.pc{padding:0}.sh{inset:20px 34px 14px 14px}.pa li{font-size:15px}.pb text{font-size:18px}
- .st{grid-template-columns:repeat(5,1fr);column-gap:0;padding:0}.st button{padding:2px 0 0}.st span{display:none}.st b{font-size:15px}.now{display:block;color:var(--pale);margin-top:8px;min-height:3.1em}
+ .board{height:auto}.lay{position:relative;grid-template-columns:1fr;grid-template-rows:auto 316px}.dark{position:absolute}
+ .ves{container-type:normal;padding:10px 0 4px}.fr{width:100%}.tb{left:16px;top:12px}
+ .out{border:0;border-top:1px solid #0e1d381f}.pn{padding:12px 16px 10px}.pc{padding:0}.sh{inset:20px 32px 12px 12px}.sh.fr1{padding:14px 16px}
+ .pa ol{margin-top:4px}.pa li{font-size:15px}.fr1 dl{gap:20px;margin-top:6px}.fr1 dt{font-size:26px}.mini{margin:8px 0}.fr1 ul{gap:16px;font-size:14.5px}
+ .feeds{inset:10px;gap:6px}
+ .now{min-height:3.1em}
+ .edu{gap:12px}.edu b{display:block}
+ .end .btn{width:100%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -182,8 +199,8 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
   <svg class="o s2" viewBox="0 0 2800 1200" aria-hidden="true">
    <path class="fl" d="M1836 462L240 880H1530ZM1842 494L2330 590H1960ZM1572 818L1840 890H1640ZM960 912L1510 1082H1010ZM1665 992L1540 1082H1640ZM2466 812L1880 890H2380ZM2352 588L2660 690H2420Z"/>
    <circle cx="1836" cy="462" r="13"/><circle cx="1842" cy="494" r="13"/><circle cx="1572" cy="818" r="13"/><circle cx="960" cy="912" r="13"/><circle cx="1665" cy="992" r="13"/><circle cx="2466" cy="812" r="13"/><circle cx="2352" cy="588" r="13"/>
-   <text x="2390" y="545">Bridge</text><text x="190" y="742">Working deck</text><text x="1690" y="764">Winch deck</text><text x="2612" y="850">Main deck</text><text x="950" y="1172">Engine room</text><text x="1532" y="1172">Control room</text></svg>
-  <svg class="o s3" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1224 962V911H1890V585"/><path class="run" d="M1224 962V911H1890V585"/><text x="950" y="1172">Engine room</text><text x="1532" y="1172">Control room</text><text x="250" y="1172">Propulsion</text><text x="2210" y="1172">Bow thrusters</text></svg>
+   <text x="2390" y="545">Bridge</text><text class="nm" x="190" y="742">Working deck</text><text x="1690" y="764">Winch deck</text><text class="nm" x="2612" y="850">Main deck</text><text x="1000" y="1172">Engine room</text><text x="1532" y="1172">Control room</text></svg>
+  <svg class="o s3" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1224 962V911H1890V585"/><path class="run" d="M1224 962V911H1890V585"/><text x="1000" y="1172">Engine room</text><text x="1532" y="1172">Control room</text><text class="nm" x="250" y="1172">Propulsion</text><text class="nm" x="2210" y="1172">Bow thrusters</text></svg>
   <svg class="o s4" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1224 962V911H1890V585M1600 1000V911M2011 315V470"/><path class="run" d="M1224 962V911H1890V585M1600 1000V911M2011 315V470"/><text x="2390" y="545">Bridge</text><text x="1872" y="650" text-anchor="end">Electronics</text><text x="1532" y="1172">Control room</text></svg>
   <input type="range" min="0" max="100" value="33" id="wipe" aria-label="Move between the vessel exterior and its interior">
   <div class="bar" aria-hidden="true"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg></i></div>
@@ -204,7 +221,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
      <div class="tb"><b>Surveillance layout</b><span>Three decks, one console</span></div></div>
     <div class="out">
      <div class="pn pa"><h3>Coverage check</h3><ol><li class="g" style="--i:0"><span>Bridge, forward</span><em>Required</em><b>Gap</b></li><li class="g" style="--i:1"><span>Bridge, port side</span><em>Required</em><b>Gap</b></li><li class="c" style="--i:2"><span>Working deck</span><em>Required</em><b>Covered</b></li><li class="c" style="--i:3"><span>Winch deck</span><em>Required</em><b>Covered</b></li><li class="g" style="--i:4"><span>Deckhouse entrance</span><em>Required</em><b>Gap</b></li><li class="g" style="--i:5"><span>Mess room</span><em>Required</em><b>Gap</b></li><li class="c" style="--i:6"><span>Engine room, aft</span><em>Required</em><b>Covered</b></li><li class="g" style="--i:7"><span>Engine room, forward</span><em>Required</em><b>Gap</b></li><li class="c" style="--i:8"><span>Control room</span><em>Required</em><b>Covered</b></li><li class="c" style="--i:9"><span>Thruster room</span><em>Required</em><b>Covered</b></li></ol></div>
-     <div class="pn pb"><h3>Single-line diagram</h3><svg viewBox="0 0 552 430" role="img" aria-label="Eleven cameras wired to one bridge console"><rect x="2" y="112" width="168" height="170" rx="5"/><text class="h" x="20" y="146">Bridge console</text><text x="20" y="184">Network switch</text><text x="20" y="212">Recorder</text><text x="20" y="240">Monitor</text><g class="x"><path pathLength="1" d="M170 150H232V26H318"/><circle cx="326" cy="26" r="7"/><text x="344" y="31">Working deck, port</text></g><g class="x"><path pathLength="1" d="M170 159H241V62H318"/><circle cx="326" cy="62" r="7"/><text x="344" y="67">Working deck, starboard</text></g><g class="x"><path pathLength="1" d="M170 168H250V98H318"/><circle cx="326" cy="98" r="7"/><text x="344" y="103">Winch deck</text></g><g class="x"><path pathLength="1" d="M170 177H259V134H318"/><circle cx="326" cy="134" r="7"/><text x="344" y="139">Engine room, aft</text></g><g class="x"><path pathLength="1" d="M170 186H268V170H318"/><circle cx="326" cy="170" r="7"/><text x="344" y="175">Control room</text></g><g class="x"><path pathLength="1" d="M170 195H277V206H318"/><circle cx="326" cy="206" r="7"/><text x="344" y="211">Thruster room</text></g><g class="n"><path pathLength="1" d="M170 204H268V242H318"/><circle cx="326" cy="242" r="7"/><text x="344" y="247">Bridge, forward</text></g><g class="n"><path pathLength="1" d="M170 213H259V278H318"/><circle cx="326" cy="278" r="7"/><text x="344" y="283">Bridge, port side</text></g><g class="n"><path pathLength="1" d="M170 222H250V314H318"/><circle cx="326" cy="314" r="7"/><text x="344" y="319">Mess room</text></g><g class="n"><path pathLength="1" d="M170 231H241V350H318"/><circle cx="326" cy="350" r="7"/><text x="344" y="355">Deckhouse entrance</text></g><g class="n"><path pathLength="1" d="M170 240H232V386H318"/><circle cx="326" cy="386" r="7"/><text x="344" y="391">Engine room, forward</text></g></svg></div>
+     <div class="pn pb"><h3>Single-line diagram</h3><svg class="nar" viewBox="0 0 318 280" role="img" aria-label="Eleven cameras wired to one bridge console"><rect x="1" y="80" width="87" height="104" rx="4"/><text class="h" x="11" y="104">Console</text><text x="11" y="128">Switch</text><text x="11" y="148">Recorder</text><text x="11" y="168">Monitor</text><g class="x"><path pathLength="1" d="M88 96H100V14H146"/><circle cx="151" cy="14" r="5"/><text x="164" y="19">Working deck, port</text></g><g class="x"><path pathLength="1" d="M88 103H106V39H146"/><circle cx="151" cy="39" r="5"/><text x="164" y="44">Working deck, stbd</text></g><g class="x"><path pathLength="1" d="M88 110H112V64H146"/><circle cx="151" cy="64" r="5"/><text x="164" y="69">Winch deck</text></g><g class="x"><path pathLength="1" d="M88 117H118V89H146"/><circle cx="151" cy="89" r="5"/><text x="164" y="94">Engine room, aft</text></g><g class="x"><path pathLength="1" d="M88 124H124V114H146"/><circle cx="151" cy="114" r="5"/><text x="164" y="119">Control room</text></g><g class="x"><path pathLength="1" d="M88 131H130V139H146"/><circle cx="151" cy="139" r="5"/><text x="164" y="144">Thruster room</text></g><g class="n"><path pathLength="1" d="M88 138H124V164H146"/><circle cx="151" cy="164" r="5"/><text x="164" y="169">Bridge, forward</text></g><g class="n"><path pathLength="1" d="M88 145H118V189H146"/><circle cx="151" cy="189" r="5"/><text x="164" y="194">Bridge, port side</text></g><g class="n"><path pathLength="1" d="M88 152H112V214H146"/><circle cx="151" cy="214" r="5"/><text x="164" y="219">Mess room</text></g><g class="n"><path pathLength="1" d="M88 159H106V239H146"/><circle cx="151" cy="239" r="5"/><text x="164" y="244">Deckhouse entrance</text></g><g class="n"><path pathLength="1" d="M88 166H100V264H146"/><circle cx="151" cy="264" r="5"/><text x="164" y="269">Engine room, forward</text></g></svg><svg class="wid" viewBox="0 0 552 430" role="img" aria-label="Eleven cameras wired to one bridge console"><rect x="2" y="112" width="168" height="170" rx="5"/><text class="h" x="20" y="146">Bridge console</text><text x="20" y="184">Network switch</text><text x="20" y="212">Recorder</text><text x="20" y="240">Monitor</text><g class="x"><path pathLength="1" d="M170 150H232V26H318"/><circle cx="326" cy="26" r="7"/><text x="344" y="31">Working deck, port</text></g><g class="x"><path pathLength="1" d="M170 159H241V62H318"/><circle cx="326" cy="62" r="7"/><text x="344" y="67">Working deck, starboard</text></g><g class="x"><path pathLength="1" d="M170 168H250V98H318"/><circle cx="326" cy="98" r="7"/><text x="344" y="103">Winch deck</text></g><g class="x"><path pathLength="1" d="M170 177H259V134H318"/><circle cx="326" cy="134" r="7"/><text x="344" y="139">Engine room, aft</text></g><g class="x"><path pathLength="1" d="M170 186H268V170H318"/><circle cx="326" cy="170" r="7"/><text x="344" y="175">Control room</text></g><g class="x"><path pathLength="1" d="M170 195H277V206H318"/><circle cx="326" cy="206" r="7"/><text x="344" y="211">Thruster room</text></g><g class="n"><path pathLength="1" d="M170 204H268V242H318"/><circle cx="326" cy="242" r="7"/><text x="344" y="247">Bridge, forward</text></g><g class="n"><path pathLength="1" d="M170 213H259V278H318"/><circle cx="326" cy="278" r="7"/><text x="344" y="283">Bridge, port side</text></g><g class="n"><path pathLength="1" d="M170 222H250V314H318"/><circle cx="326" cy="314" r="7"/><text x="344" y="319">Mess room</text></g><g class="n"><path pathLength="1" d="M170 231H241V350H318"/><circle cx="326" cy="350" r="7"/><text x="344" y="355">Deckhouse entrance</text></g><g class="n"><path pathLength="1" d="M170 240H232V386H318"/><circle cx="326" cy="386" r="7"/><text x="344" y="391">Engine room, forward</text></g></svg></div>
      <div class="pn pc"><div class="sh"></div><div class="sh"></div><div class="sh fr1"><small>For review</small><h3>Surveillance proposal</h3><dl><div><dt>6</dt><dd>cameras kept</dd></div><div><dt>5</dt><dd>cameras added</dd></div><div><dt>1</dt><dd>console</dd></div></dl><div class="mini"><img src="decks-s.webp" alt="" loading="lazy"></div><ul><li>Owner</li><li>Yard</li><li>Vendor</li></ul></div></div>
     </div>
    </div>
@@ -215,8 +232,8 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
    <div class="edge" aria-hidden="true"></div>
   </div>
   <div class="rail"><div class="fill"></div><div class="knob" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg></div><input type="range" min="0" max="4" step="0.01" value="0" id="pt" aria-label="Project stage" aria-valuetext="Scope"></div>
-  <div class="tabs st" id="st" role="group" aria-label="Project stages"><button aria-pressed="true"><b>Scope</b><span>Turn a fleet standard into a room-by-room requirement.</span></button><button aria-pressed="false"><b>Assess</b><span>Test it against the existing design. Keep what works, name the gaps.</span></button><button aria-pressed="false"><b>Design</b><span>Place each camera and route every cable to one console.</span></button><button aria-pressed="false"><b>Align</b><span>One report that owner, yard and vendor can decide on.</span></button><button aria-pressed="false"><b>Go live</b><span>Install, commission and hand over. Every space on one screen.</span></button></div>
-  <p class="now" id="now">Turn a fleet standard into a room-by-room requirement.</p>
+  <div class="tabs st" id="st" role="group" aria-label="Project stages"><button aria-pressed="true"><b>Scope</b><span>Turn a fleet standard into a requirement for every room.</span></button><button aria-pressed="false"><b>Assess</b><span>Test it against the existing design. Keep what works, name the gaps.</span></button><button aria-pressed="false"><b>Design</b><span>Place each camera and route every cable to one console.</span></button><button aria-pressed="false"><b>Align</b><span>One report that owner, yard and vendor can decide on.</span></button><button aria-pressed="false"><b>Go live</b><span>Install, commission and hand over. Every space on one screen.</span></button></div>
+  <p class="now" id="now">Turn a fleet standard into a requirement for every room.</p>
  </div>
  <div class="two">
   <article><img src="work-bridge.jpg" loading="lazy" alt="Cutaway of a vessel bridge and officer deck, screens lit at dusk"><h3>Fleet digitalization</h3><p>One technology programme across 60+ vessels at Wintermar Offshore Marine, from connectivity to daily operations.</p></article>
@@ -235,7 +252,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
 </main>
 <footer>
  <div class="end"><div><h2>Let’s connect your fleet.</h2><p>Marine digitalization, data and AI, led from first requirement to handover.</p></div><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a></div>
- <p class="fine"><span>© 2026 Muhammad Naufal Ramadhan. Views are my own.</span><span>Vessel and project shown are illustrative: concept 70 m AHTS, 3,008 parts.</span></p>
+ <p class="fine"><span>© 2026 Muhammad Naufal Ramadhan. Views are my own.</span><span>Vessel and project shown are illustrative: concept 70&nbsp;m AHTS, 3,008 parts.</span></p>
 </footer>
 <script>
 const ship=document.getElementById("ship"),wipe=document.getElementById("wipe"),tabs=[...document.querySelectorAll("#tabs button")];let pin=0,touched=0;
