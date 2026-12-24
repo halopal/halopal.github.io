@@ -27,15 +27,18 @@ h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
 .btn{display:inline-block;padding:12px 20px;border-radius:5px;background:var(--sig);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s}
 .btn:hover{background:#a93505}
 .txt{font-weight:600;font-size:16px;padding:12px 4px}
-nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:20px var(--pad);font-size:16px;font-weight:560;color:#fff}
+nav{position:fixed;inset:0 0 auto;z-index:9;transition:background .25s,padding .25s;align-items:center;display:flex;justify-content:space-between;padding:20px var(--pad);font-size:16px;font-weight:560;color:#fff}
 nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
 nav div{display:flex;gap:28px}
+nav.on{background:#071325;padding-block:9px}
+.me{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:620;letter-spacing:-.015em}.me:hover{text-decoration:none!important}.me svg{width:30px;height:30px}.me span{opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}.on .me span{opacity:1;transform:none}
 /* hero */
 .hero{position:relative;height:100svh;min-height:660px;max-height:1120px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#071325 50%,#061122);color:#fff}
 .say{position:relative;z-index:3;padding:clamp(80px,12vh,140px) var(--pad) 0;pointer-events:none}
 .say>*{pointer-events:auto}
-.say h1{max-width:10em}
-.say p{margin-top:16px;width:min(100%,40vw);max-width:35em;color:#d6e1ed}
+.name{display:block;font-size:clamp(40px,5.9vw,108px);line-height:.98;font-weight:620;letter-spacing:-.042em;white-space:nowrap}
+.tag{display:block;margin-top:clamp(8px,.8vw,14px);font-size:clamp(23px,2.45vw,44px);line-height:1.12;font-weight:520;letter-spacing:-.026em;color:#ffc7a6}
+.say p{margin-top:14px;width:min(100%,40vw);max-width:35em;color:#d6e1ed}
 .act{display:flex;gap:14px;align-items:center;margin-top:20px}
 .ship{--w:33%;position:absolute;z-index:1;bottom:138px;right:max(1vw,calc((100vw - 2300px)/2));width:min(97vw,calc((min(100svh,1120px) - 188px)*2.3333));aspect-ratio:7/3;touch-action:pan-y}
 .ship img,.ship svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
@@ -170,6 +173,9 @@ nav div{display:flex;gap:28px}
 .ex p{color:var(--soft);margin-top:6px;max-width:36ch;text-wrap:pretty}
 .edu{display:flex;flex-wrap:wrap;gap:6px 44px;margin-top:clamp(32px,3.2vw,48px);font-size:16px;color:var(--soft)}
 .edu b{color:var(--ink);font-weight:600;margin-right:6px}
+/* beyond */
+.side{background:#e4e9ed;display:grid;grid-template-columns:minmax(300px,1fr) 1.95fr;align-items:center;gap:clamp(20px,3vw,56px);padding:clamp(40px,4.2vw,68px) clamp(12px,2vw,36px) clamp(40px,4.2vw,68px) var(--pad)}
+.side p{color:#3c4a5f;margin-top:12px;max-width:38ch;text-wrap:pretty}.side img{display:block;width:100%;height:auto}.side .act{flex-wrap:wrap;gap:6px 18px}
 /* close */
 footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad) 24px;overflow:hidden}
 .end{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
@@ -178,7 +184,8 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
 @media(min-width:901px) and (max-width:1180px){.pick span{display:none}}
 @media(max-width:1180px){.dk{display:none}.pb .wid{display:none}.pb .nar{display:block}}
 @media(max-width:900px){
- nav{padding-block:14px}nav a{padding:10px 0}nav div a:not(:last-child){display:none}
+ nav{padding-block:10px}nav a{padding:9px 0}nav.on{padding-block:3px}.work{scroll-margin-top:12px}.name{font-size:8.7vw}.tag{font-size:max(23px,3.7vw)}
+ .side{grid-template-columns:1fr;padding-right:var(--pad);overflow:hidden}.side p{max-width:52ch}nav div a:not(:last-child){display:none}
  .hero{height:auto;max-height:none;min-height:0;display:block}
  .say{padding-top:80px}.say p{width:auto}
  .ship{position:relative;inset:auto;width:126vw;margin:0 0 0 -28vw;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -197,7 +204,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  .ship{width:168vw;margin-left:-66vw}
  .ship[data-s="2"]{transform:translateX(9vw)}.ship[data-s="3"]{transform:translateX(24vw)}
  .o text{font-size:58px}
- .pick span{display:none}.wide,.ex{grid-template-columns:1fr}.wide{gap:16px}.wide img{aspect-ratio:2.3}
+ .name{font-size:10vw}.tag{font-size:max(20px,5.9vw)}.btn,.txt{white-space:nowrap}.side img{width:calc(100% + 34px);max-width:none;margin:4px -17px -6px}.pick span{display:none}.wide,.ex{grid-template-columns:1fr}.wide{gap:16px}.wide img{aspect-ratio:2.3}
  .board{height:auto;display:grid}.sy{position:relative;inset:auto;grid-area:1/1;min-width:0;display:grid}.lay.paper,.lay.dark{grid-template-rows:1fr 316px}.edge{z-index:1}.z.ves{padding-top:38px}.lb:not(.kp){font-size:14px}.dl svg{width:128px}.dls{gap:4px}.bc{flex-basis:84px}.hb{gap:6px}.gx .big{margin-top:-4px}.lay{position:relative;grid-template-columns:1fr;grid-template-rows:auto 316px}.dark{position:absolute}
  .ves{container-type:normal;padding:10px 0 4px}.fr{width:100%}.tb{left:16px;top:12px}
  .out{border:0;border-top:1px solid #0e1d381f}.pn{padding:12px 16px 10px}.pc{padding:0}.sh{inset:20px 32px 12px 12px}.sh.fr1{padding:14px 16px}
@@ -211,11 +218,11 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="#top">Naufal Ramadhan</a><div><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
+<nav aria-label="Main"><a class="me" href="#top" aria-label="Naufal Ramadhan, back to top"><svg viewBox="4 6 20 20" aria-hidden="true"><path d="M4 17h20l-4 8H8z" fill="#ff7a33"/><path d="M14 8h7v7h-7z" fill="#fff"/></svg><span>Naufal Ramadhan</span></a><div><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
 <main>
 <section class="hero" id="top">
  <div class="say">
-  <h1>Engineering the connected fleet.</h1>
+  <h1><span class="name">Naufal Ramadhan</span> <span class="tag">Engineering the connected fleet.</span></h1>
   <p>Marine engineering and project leadership across 60+ offshore vessels, from the satellite link to the engine room.</p>
   <div class="act"><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a><a class="txt" href="#work">Selected work</a></div>
  </div>
@@ -311,6 +318,11 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  </div>
  <p class="edu"><span><b>University of Sydney</b> Master of Project Management, LPDP scholar</span><span><b>ITS Surabaya and Hochschule Wismar, Germany</b> Marine Engineering, double degree</span></p>
 </section>
+<section class="side" id="garasi3d">
+ <div><h2>Beyond the fleet.</h2><p>Garasi3D brings AI into technical work. A conversation or an old drawing becomes a plan, a 3D model and a cost estimate, from a family house to a 70&nbsp;metre ship.</p>
+ <div class="act"><a class="btn" href="https://garasi3d.com/ai-consultation">See AI consultation</a><a class="txt" href="https://garasi3d.com/">Visit Garasi3D</a></div></div>
+ <img src="house.webp" srcset="house-s.webp 1100w,house.webp 2200w" sizes="(max-width:900px) 125vw,64vw" width="2200" height="807" loading="lazy" alt="One family house in three steps: floor plan, furnished rooms, finished building">
+</section>
 </main>
 <footer>
  <div class="end"><div><h2>Let’s connect your fleet.</h2><p>Marine digitalization, data and AI, led from first requirement to handover.</p></div><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a></div>
@@ -327,6 +339,7 @@ const rest=innerWidth<=900?52:33;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)set(rest);
 else{set(100);const go=()=>{let t0;const f=t=>{if(touched)return;t0??=t;const k=Math.min(1,(t-t0)/2300),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;set(100-(100-rest)*e);k<1&&requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),450)};
  Promise.all([...ship.querySelectorAll(".a0,.a1")].map(i=>i.decode().catch(()=>{}))).then(go)}
+new IntersectionObserver(e=>document.querySelector("nav").classList.toggle("on",!e[0].isIntersecting),{rootMargin:"-46px 0px 0px"}).observe(document.querySelector(".name"));
 const pm=document.getElementById("pm"),pt=document.getElementById("pt"),sb=[...document.querySelectorAll("#st button")],now=document.getElementById("now"),cl=x=>Math.min(1,Math.max(0,x));let T=0,raf=0,auto=0,idle=1;
 function put(t){T=t;const y=pm.style;y.setProperty("--t",t);y.setProperty("--a",cl(t));y.setProperty("--d",cl(t-1));y.setProperty("--r",cl(t-2));y.setProperty("--l",cl(t-3));
  y.setProperty("--pa",1-cl((t-1.2)*4));y.setProperty("--pb",cl((t-1.4)*4)*(1-cl((t-2.2)*4)));y.setProperty("--pc",cl((t-2.4)*4));pt.value=t;
