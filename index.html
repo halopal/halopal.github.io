@@ -66,14 +66,69 @@ nav div{display:flex;gap:28px}
 .tabs button[aria-pressed=true] b{color:var(--glow)}
 .tabs span{display:block;color:var(--pale);font-size:15.5px;line-height:1.42;margin-top:2px;max-width:33ch;text-wrap:balance}
 /* work */
-.work{background:var(--deep);color:#fff;padding:clamp(52px,5.6vw,88px) var(--pad) clamp(60px,6.4vw,100px)}
-.wg{display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:auto auto;gap:34px clamp(24px,2.6vw,44px);margin-top:32px}
-.wg article{display:flex;flex-direction:column}
-.wg article:first-child{grid-row:1/3}
-.wg img{display:block;width:100%;object-fit:cover;border-radius:6px;aspect-ratio:2.1}
-.wg article:first-child img{flex:1;min-height:0;height:0;aspect-ratio:auto;object-position:42% 60%}
-.wg h3{margin-top:15px}
-.wg p{color:var(--pale);margin-top:4px;max-width:60ch}
+.work{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad) clamp(56px,6vw,92px)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap}
+.top p{color:var(--pale);max-width:42ch}
+.pm{--t:0;--a:0;--d:0;--r:0;--l:0;--ink2:#0e1d38;--cov:#1f5c99;--gap:#d94e0c;margin-top:26px}
+.board{position:relative;border-radius:8px;overflow:hidden;height:clamp(400px,calc(100svh - 318px),640px);color:var(--ink2);background:#091628}
+.lay{position:absolute;inset:0;display:grid;grid-template-columns:1.5fr 1fr}
+.paper{background:#e4e9ed;clip-path:inset(0 0 0 calc(var(--l)*100%))}
+.dark{background:#091628;color:#fff;clip-path:inset(0 calc((1 - var(--l))*100%) 0 0)}
+.edge{position:absolute;top:0;bottom:0;left:calc(var(--l)*100%);border-left:2px solid var(--glow);opacity:calc(var(--l)*(1 - var(--l))*12)}
+.ves{position:relative;display:grid;place-items:center;overflow:hidden;container-type:size}
+.fr{position:relative;width:min(100cqw,calc(100cqh*1.87));aspect-ratio:1500/800;overflow:hidden}
+.fr>img,.fr>svg{position:absolute;left:0;top:-17.5%;width:100%;height:125%;display:block}
+.gz polygon{stroke-width:2;fill:color-mix(in srgb,#5b6b80 14%,transparent);stroke:#5b6b80;stroke-dasharray:9 6;opacity:calc(1 - .6*var(--d))}
+.gz .zc{fill:color-mix(in srgb,color-mix(in srgb,var(--cov) calc(var(--a)*100%),#5b6b80) 15%,transparent);stroke:color-mix(in srgb,var(--cov) calc(var(--a)*100%),#5b6b80)}
+.gz .zg{fill:color-mix(in srgb,color-mix(in srgb,var(--gap) calc(var(--a)*100%),#5b6b80) 22%,transparent);stroke:color-mix(in srgb,var(--gap) calc(var(--a)*100%),#5b6b80)}
+.ek{opacity:var(--a)}.en{opacity:var(--d)}
+.ek polygon{fill:#1f5c9947}.en polygon{fill:#d94e0c59}
+.ek circle{fill:var(--cov)}.en circle{fill:var(--gap)}
+.ek path,.en path{stroke:var(--ink2);stroke-width:2}
+.ck path,.cn path{fill:none;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d))}
+.ck path{stroke:var(--cov)}.cn path{stroke:var(--gap)}
+.con{fill:var(--ink2);opacity:var(--d)}
+.dark .gz{display:none}.dark .ek polygon,.dark .en polygon{fill:#ff7a3338}.dark circle{fill:var(--glow)!important}.dark .ek path,.dark .en path{stroke:#ffffff80}.dark .ck path,.dark .cn path{stroke:#ff7a33b0}.dark .con{fill:var(--glow)}
+.tb{position:absolute;left:22px;top:20px;display:grid;font-size:14.5px;line-height:1.4;color:#4a5a70;opacity:var(--d)}
+.tb b{color:var(--ink2);font-weight:600;font-size:16px}
+.out{position:relative;border-left:1px solid #0e1d381f}
+.dark .out{border-color:#ffffff1c}
+.pn{position:absolute;inset:0;padding:22px 26px;display:flex;flex-direction:column;opacity:0}
+.pn h3{font-size:18px}
+.pa ol{list-style:none;padding:0;margin-top:8px;flex:1;display:flex;flex-direction:column}
+.pa li{flex:1;align-items:center;gap:12px;border-top:1px solid #0e1d3822;font-size:15.5px;--k:clamp(0,calc(var(--a)*14 - var(--i)),1)}
+.pa em,.pa b{font-style:normal;font-weight:600}
+.pa li{display:grid;grid-template-columns:1fr auto}.pa em,.pa b{grid-area:1/2;justify-self:end}.pa em{color:#5b6b80;font-weight:450;opacity:calc(1 - var(--k))}
+.pa b{opacity:var(--k);color:var(--cov)}.pa .g b{color:var(--gap)}
+.pb svg{flex:1;min-height:0;width:100%;margin-top:6px}
+.pb rect{fill:#fff;stroke:var(--ink2);stroke-width:1.5}.pb text{font:450 16px Mona,sans-serif;fill:#35455c}.pb .h{font-weight:620;fill:var(--ink2)}
+.pb path{fill:none;stroke:var(--cov);stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d))}.pb circle{fill:var(--cov)}
+.pb .n path{stroke:var(--gap)}.pb .n circle{fill:var(--gap)}.pb .n text{fill:#a83a06;font-weight:600}
+.pc{padding:0}
+.sh{position:absolute;inset:26px 46px 26px 30px;background:#fff;border:1px solid #0e1d3826;border-radius:3px;transform:translate(calc(var(--r)*24px),calc(var(--r)*-14px))}
+.sh+.sh{transform:translate(calc(var(--r)*12px),calc(var(--r)*-7px))}
+.sh.fr1{transform:none;padding:18px 22px;display:flex;flex-direction:column}
+.fr1 small{font-size:14px;color:var(--gap);font-weight:600}.fr1 h3{font-size:22px;letter-spacing:-.02em}
+.fr1 dl{display:flex;gap:26px;margin-top:10px}.fr1 dt{font-size:30px;line-height:1.05;font-weight:560;letter-spacing:-.03em}.fr1 dd{margin:0;font-size:14px;color:#4a5a70}
+.mini{flex:1;min-height:0;position:relative;margin:10px 0;background:#eef2f5;border-radius:3px;overflow:hidden}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.18)}
+.fr1 ul{list-style:none;padding:0;display:flex;gap:22px;font-size:15px;font-weight:560}
+.fr1 li::before{content:"";display:inline-block;width:11px;height:6px;border:solid var(--cov);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-3px);margin-right:9px}
+.feeds{position:absolute;inset:14px;display:grid;grid-template:repeat(3,1fr)/1fr 1fr;gap:8px}
+.feeds figure{position:relative;margin:0;border-radius:4px;overflow:hidden;background:#040b16}
+.feeds img{width:100%;height:100%;object-fit:cover;display:block;opacity:clamp(0,calc((var(--l) - .52)*16 - var(--i)),1)}
+.feeds figcaption{position:absolute;left:9px;bottom:7px;font-size:14px;font-weight:560;text-shadow:0 1px 4px #000,0 0 2px #000}
+.rail{position:relative;height:40px;margin-top:14px}
+.rail::before{content:"";position:absolute;inset:19px 0 auto;border-top:1.5px solid #ffffff3d}
+.fill{position:absolute;top:19px;left:0;border-top:2px solid var(--glow);width:calc(var(--t)*20% + 20px)}
+.knob{position:absolute;left:calc(var(--t)*20%);top:0;width:40px;height:40px;border-radius:50%;background:var(--sig);display:grid;place-items:center}.knob svg{width:20px;height:20px}
+.rail input{position:absolute;left:0;top:0;width:calc(80% + 40px);height:40px;margin:0;opacity:0;cursor:ew-resize}
+.rail:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
+.st{grid-template-columns:repeat(5,1fr);margin:0;height:auto}
+.st button{border:0;padding:6px 22px 0 0}.st button b{opacity:.75}.st button[aria-pressed=true] b,.st button:hover b{opacity:1}
+.now{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(24px,2.6vw,44px);margin-top:clamp(44px,4.6vw,72px)}
+.two img{display:block;width:100%;aspect-ratio:2.3;object-fit:cover;object-position:50% 62%;border-radius:6px}
+.two h3{margin-top:15px}.two p{color:var(--pale);margin-top:4px;max-width:58ch}
 /* record */
 .rec{padding:clamp(56px,6vw,92px) var(--pad) clamp(44px,4.4vw,68px)}
 .rec h2{font-size:clamp(32px,4vw,66px);max-width:17em;line-height:1.05}
@@ -98,7 +153,9 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  .o text{display:none}
  .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:12px;padding-bottom:26px}
  .tabs button{padding:10px 0 16px}.tabs b{font-size:17px}.tabs span{max-width:none;font-size:15px}
- .wg,.ex{grid-template-columns:1fr}.wg article:first-child{grid-row:auto}.wg article:first-child img{flex:none;height:auto;aspect-ratio:1.5}
+ .two,.ex{grid-template-columns:1fr}
+ .board{height:auto}.lay{position:relative;grid-template-columns:1fr;grid-template-rows:auto 346px}.dark{position:absolute}.ves{container-type:normal;padding:44px 0 6px}.fr{width:100%}.tb{left:16px;top:12px}.tb span{display:none}.out{border:0;border-top:1px solid #0e1d381f}.pn{padding:14px 16px}.pc{padding:0}.sh{inset:20px 34px 14px 14px}.pa li{font-size:15px}.pb text{font-size:18px}
+ .st{grid-template-columns:repeat(5,1fr);column-gap:0;padding:0}.st button{padding:2px 0 0}.st span{display:none}.st b{font-size:15px}.now{display:block;color:var(--pale);margin-top:8px;min-height:3.1em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -139,26 +196,46 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  </div>
 </section>
 <section class="work" id="work">
- <h2>Selected work</h2>
- <div class="wg">
-  <article><img src="work-bridge.jpg" alt="Cutaway of a vessel bridge and officer deck, screens lit at dusk"><h3>Fleet digitalization</h3><p>One technology programme across 60+ offshore vessels at Wintermar Offshore Marine: connectivity, surveillance, engine monitoring and digital operations. I lead execution, vendors and rollout.</p></article>
-  <article><img src="work-deck.jpg" loading="lazy" alt="Working deck at dusk from a camera above the wheelhouse"><h3>Vessel surveillance</h3><p>Camera angles planned space by space, then coordinated through installation.</p></article>
-  <article><img src="work-prop.jpg" loading="lazy" alt="Twin propellers and rudders under the stern"><h3>Engine monitoring</h3><p>One system for a fleet with many engine makes, both electronic and mechanical.</p></article>
+ <div class="top"><h2>From requirement to live system.</h2><p>How I run a vessel surveillance project, in five stages. Drag the handle to follow it.</p></div>
+ <div class="pm" id="pm">
+  <div class="board">
+   <div class="lay paper">
+    <div class="ves"><div class="fr"><img src="decks.webp" srcset="decks-s.webp 960w,decks.webp 1860w" sizes="(max-width:900px) 100vw,60vw" alt="Technical drawing of three vessel decks with camera zones, cameras and cable routes"><svg viewBox="0 0 1500 1000" aria-hidden="true"><g class="gz"><polygon class="zg" points="1002.1,238.6 1050.2,209.3 1163.7,222.6 1275.3,278 1257.8,328.9 1121.2,345.9 1010.4,324.5 986.4,284.1"/><polygon class="zc" points="49.6,464.2 806.4,581.2 861.8,420.4 105,303.5"/><polygon class="zc" points="838.7,542.4 984.9,565 1011.7,487.3 865.5,464.7"/><polygon class="zg" points="821.8,597.6 873.8,605.7 891.4,554.8 839.3,546.7"/><polygon class="zg" points="1171.7,634.8 1227.7,643.4 1281.2,629.1 1310.8,543.4 1208.6,527.6"/><polygon class="zc" points="483.9,802.8 640,827 691.8,676.9 535.6,652.8"/><polygon class="zg" points="640,827 792.2,850.5 844,700.4 691.8,676.9"/><polygon class="zc" points="808.4,821.9 880.4,833.1 911.9,742 839.8,730.8"/><polygon class="zc" points="1126.7,871.1 1230.8,887.2 1291.3,876.8 1309.8,823.2 1262.2,796.1 1158.1,780"/></g><g class="ck"><path pathLength="1" d="M869.1 430L872.3 420.6L1036.5 446L1026.8 209.9L1212.8 288"/><path pathLength="1" d="M819.1 574.7L872.8 419.3L1038.9 444.9L1028.8 210.2L1213.3 286.7"/><path pathLength="1" d="M985.5 551L1023.4 441.1L1041.4 443.9L1030.8 210.5L1213.7 285.4"/><path pathLength="1" d="M517.8 729.1L547.3 643.3L1043.9 720L1032.8 210.9L1214.2 284"/><path pathLength="1" d="M872 741.4L888.2 694.6L1046.3 719L1034.8 211.2L1214.7 282.7"/><path pathLength="1" d="M1138.9 860.3L1180.9 738.4L1048.8 718L1036.8 211.5L1215.1 281.4"/></g><g class="cn"><path pathLength="1" d="M1111.3 258.3L1118.7 236.8L1213.7 285.4"/><path pathLength="1" d="M1195.6 240.2L1193.2 246.9L1214.2 284"/><path pathLength="1" d="M1182.4 628L1238.4 465.9L1056.2 437.7L1042.8 212.4L1216.5 277.3"/><path pathLength="1" d="M862.3 602.5L926.5 416.3L1058.6 436.7L1044.8 212.7L1217 276"/><path pathLength="1" d="M811 771.5L842.9 679.1L1061.1 712.8L1046.8 213L1217.4 274.7"/></g><g class="ek"><polygon points="869.1,430 370.6,346.8 367.4,356 364.6,365.2 362.1,374.5 360,383.8 358.3,393.2 357,402.6 356.1,412 355.5,421.4 355.4,430.8 355.6,440.3 356.2,449.7 357.2,459.1 358.6,468.5 360.4,477.8"/><polygon points="819.1,574.7 393.3,382.5 385.5,390.3 378.2,398.4 371.1,406.5 364.4,414.8 358,423.2 352,431.7 346.3,440.4 341,449.1 336,457.9 331.4,466.8 327.1,475.8 323.3,484.9 319.8,494 316.7,503.2"/><polygon points="985.5,551 936.9,466.3 926.6,469.2 916.8,472.7 907.4,476.8 898.6,481.3 890.3,486.3 882.7,491.8 875.8,497.6 869.6,503.8 864.2,510.4 859.6,517.2 855.9,524.2 853,531.4 851.1,538.8 850,546.2"/><polygon points="517.8,729.1 636.6,823.9 649.2,816.1 660.6,807.6 670.8,798.5 679.7,788.8 687.3,778.5 693.3,767.9 697.9,756.9 701,745.7 702.5,734.3 702.5,722.9 700.8,711.5 697.6,700.3 692.9,689.4 686.7,678.7"/><polygon points="872,741.4 783.8,790.9 789.4,795.1 795.4,798.9 801.8,802.5 808.6,805.7 815.7,808.6 823.1,811.1 830.7,813.3 838.6,815.1 846.7,816.6 854.8,817.6 863.1,818.2 871.4,818.4 879.7,818.3 888,817.7"/><polygon points="1138.9,860.3 1258.5,880.2 1260.5,873.6 1261.8,866.9 1262.2,860.1 1261.7,853.3 1260.4,846.6 1258.3,839.9 1255.4,833.4 1251.7,827.1 1247.3,821 1242.1,815.2 1236.2,809.7 1229.7,804.5 1222.5,799.7 1214.8,795.3"/><path d="M869.1 405.5L869.1 430"/><path d="M819.1 550.2L819.1 574.7"/><path d="M985.5 526.5L985.5 551"/><path d="M517.8 704.6L517.8 729.1"/><path d="M872 717L872 741.4"/><path d="M1138.9 835.9L1138.9 860.3"/><circle cx="869.1" cy="405.5" r="9"/><circle cx="819.1" cy="550.2" r="9"/><circle cx="985.5" cy="526.5" r="9"/><circle cx="517.8" cy="704.6" r="9"/><circle cx="872" cy="717" r="9"/><circle cx="1138.9" cy="835.9" r="9"/></g><g class="en"><polygon points="1111.3,258.3 1204.9,338.4 1214.5,333 1223.3,327.1 1231.4,320.7 1238.6,313.9 1245,306.7 1250.5,299.2 1255.1,291.4 1258.7,283.4 1261.2,275.2 1262.8,266.9 1263.4,258.5 1262.9,250.2 1261.4,241.8 1258.8,233.6"/><polygon points="1195.6,240.2 1064,218.3 1061.7,225.6 1060.4,233 1059.9,240.5 1060.4,247.9 1061.8,255.3 1064.1,262.6 1067.3,269.8 1071.4,276.7 1076.3,283.4 1082,289.8 1088.5,295.9 1095.7,301.6 1103.6,306.9 1112.1,311.7"/><polygon points="1182.4,628 1324.1,611.3 1321.4,603.1 1317.6,595 1312.8,587.3 1307,579.8 1300.3,572.8 1292.6,566.1 1284.2,559.9 1274.9,554.2 1265,549.1 1254.4,544.6 1243.2,540.7 1231.6,537.5 1219.7,535 1207.4,533.2"/><polygon points="862.3,602.5 903.7,545.6 898.8,544.1 893.7,542.8 888.5,541.7 883.3,540.8 878,540.1 872.6,539.6 867.2,539.3 861.8,539.2 856.4,539.4 851,539.7 845.6,540.2 840.3,541 835.1,541.9 829.9,543.1"/><polygon points="811,771.5 712,676.9 698.4,684 685.9,691.9 674.7,700.7 664.8,710.1 656.4,720.1 649.5,730.7 644.3,741.6 640.6,752.9 638.7,764.3 638.5,775.9 640,787.3 643.2,798.6 648.1,809.7 654.6,820.3"/><path d="M1111.3 233.8L1111.3 258.3"/><path d="M1195.6 215.8L1195.6 240.2"/><path d="M1182.4 603.5L1182.4 628"/><path d="M862.3 578.1L862.3 602.5"/><path d="M811 747.1L811 771.5"/><circle cx="1111.3" cy="233.8" r="9"/><circle cx="1195.6" cy="215.8" r="9"/><circle cx="1182.4" cy="603.5" r="9"/><circle cx="862.3" cy="578.1" r="9"/><circle cx="811" cy="747.1" r="9"/></g><rect class="con" x="1204.7" y="272.7" width="20" height="20"/></svg></div>
+     <div class="tb"><b>Surveillance layout</b><span>Three decks, one console</span></div></div>
+    <div class="out">
+     <div class="pn pa"><h3>Coverage check</h3><ol><li class="g" style="--i:0"><span>Bridge, forward</span><em>Required</em><b>Gap</b></li><li class="g" style="--i:1"><span>Bridge, port side</span><em>Required</em><b>Gap</b></li><li class="c" style="--i:2"><span>Working deck</span><em>Required</em><b>Covered</b></li><li class="c" style="--i:3"><span>Winch deck</span><em>Required</em><b>Covered</b></li><li class="g" style="--i:4"><span>Deckhouse entrance</span><em>Required</em><b>Gap</b></li><li class="g" style="--i:5"><span>Mess room</span><em>Required</em><b>Gap</b></li><li class="c" style="--i:6"><span>Engine room, aft</span><em>Required</em><b>Covered</b></li><li class="g" style="--i:7"><span>Engine room, forward</span><em>Required</em><b>Gap</b></li><li class="c" style="--i:8"><span>Control room</span><em>Required</em><b>Covered</b></li><li class="c" style="--i:9"><span>Thruster room</span><em>Required</em><b>Covered</b></li></ol></div>
+     <div class="pn pb"><h3>Single-line diagram</h3><svg viewBox="0 0 552 430" role="img" aria-label="Eleven cameras wired to one bridge console"><rect x="2" y="112" width="168" height="170" rx="5"/><text class="h" x="20" y="146">Bridge console</text><text x="20" y="184">Network switch</text><text x="20" y="212">Recorder</text><text x="20" y="240">Monitor</text><g class="x"><path pathLength="1" d="M170 150H232V26H318"/><circle cx="326" cy="26" r="7"/><text x="344" y="31">Working deck, port</text></g><g class="x"><path pathLength="1" d="M170 159H241V62H318"/><circle cx="326" cy="62" r="7"/><text x="344" y="67">Working deck, starboard</text></g><g class="x"><path pathLength="1" d="M170 168H250V98H318"/><circle cx="326" cy="98" r="7"/><text x="344" y="103">Winch deck</text></g><g class="x"><path pathLength="1" d="M170 177H259V134H318"/><circle cx="326" cy="134" r="7"/><text x="344" y="139">Engine room, aft</text></g><g class="x"><path pathLength="1" d="M170 186H268V170H318"/><circle cx="326" cy="170" r="7"/><text x="344" y="175">Control room</text></g><g class="x"><path pathLength="1" d="M170 195H277V206H318"/><circle cx="326" cy="206" r="7"/><text x="344" y="211">Thruster room</text></g><g class="n"><path pathLength="1" d="M170 204H268V242H318"/><circle cx="326" cy="242" r="7"/><text x="344" y="247">Bridge, forward</text></g><g class="n"><path pathLength="1" d="M170 213H259V278H318"/><circle cx="326" cy="278" r="7"/><text x="344" y="283">Bridge, port side</text></g><g class="n"><path pathLength="1" d="M170 222H250V314H318"/><circle cx="326" cy="314" r="7"/><text x="344" y="319">Mess room</text></g><g class="n"><path pathLength="1" d="M170 231H241V350H318"/><circle cx="326" cy="350" r="7"/><text x="344" y="355">Deckhouse entrance</text></g><g class="n"><path pathLength="1" d="M170 240H232V386H318"/><circle cx="326" cy="386" r="7"/><text x="344" y="391">Engine room, forward</text></g></svg></div>
+     <div class="pn pc"><div class="sh"></div><div class="sh"></div><div class="sh fr1"><small>For review</small><h3>Surveillance proposal</h3><dl><div><dt>6</dt><dd>cameras kept</dd></div><div><dt>5</dt><dd>cameras added</dd></div><div><dt>1</dt><dd>console</dd></div></dl><div class="mini"><img src="decks-s.webp" alt="" loading="lazy"></div><ul><li>Owner</li><li>Yard</li><li>Vendor</li></ul></div></div>
+    </div>
+   </div>
+   <div class="lay dark" aria-hidden="true">
+    <div class="ves"><div class="fr"><img src="decks-live.webp" srcset="decks-live-s.webp 960w,decks-live.webp 1860w" sizes="(max-width:900px) 100vw,60vw" alt="" loading="lazy"><svg viewBox="0 0 1500 1000"><g class="gz"><polygon class="zg" points="1002.1,238.6 1050.2,209.3 1163.7,222.6 1275.3,278 1257.8,328.9 1121.2,345.9 1010.4,324.5 986.4,284.1"/><polygon class="zc" points="49.6,464.2 806.4,581.2 861.8,420.4 105,303.5"/><polygon class="zc" points="838.7,542.4 984.9,565 1011.7,487.3 865.5,464.7"/><polygon class="zg" points="821.8,597.6 873.8,605.7 891.4,554.8 839.3,546.7"/><polygon class="zg" points="1171.7,634.8 1227.7,643.4 1281.2,629.1 1310.8,543.4 1208.6,527.6"/><polygon class="zc" points="483.9,802.8 640,827 691.8,676.9 535.6,652.8"/><polygon class="zg" points="640,827 792.2,850.5 844,700.4 691.8,676.9"/><polygon class="zc" points="808.4,821.9 880.4,833.1 911.9,742 839.8,730.8"/><polygon class="zc" points="1126.7,871.1 1230.8,887.2 1291.3,876.8 1309.8,823.2 1262.2,796.1 1158.1,780"/></g><g class="ck"><path pathLength="1" d="M869.1 430L872.3 420.6L1036.5 446L1026.8 209.9L1212.8 288"/><path pathLength="1" d="M819.1 574.7L872.8 419.3L1038.9 444.9L1028.8 210.2L1213.3 286.7"/><path pathLength="1" d="M985.5 551L1023.4 441.1L1041.4 443.9L1030.8 210.5L1213.7 285.4"/><path pathLength="1" d="M517.8 729.1L547.3 643.3L1043.9 720L1032.8 210.9L1214.2 284"/><path pathLength="1" d="M872 741.4L888.2 694.6L1046.3 719L1034.8 211.2L1214.7 282.7"/><path pathLength="1" d="M1138.9 860.3L1180.9 738.4L1048.8 718L1036.8 211.5L1215.1 281.4"/></g><g class="cn"><path pathLength="1" d="M1111.3 258.3L1118.7 236.8L1213.7 285.4"/><path pathLength="1" d="M1195.6 240.2L1193.2 246.9L1214.2 284"/><path pathLength="1" d="M1182.4 628L1238.4 465.9L1056.2 437.7L1042.8 212.4L1216.5 277.3"/><path pathLength="1" d="M862.3 602.5L926.5 416.3L1058.6 436.7L1044.8 212.7L1217 276"/><path pathLength="1" d="M811 771.5L842.9 679.1L1061.1 712.8L1046.8 213L1217.4 274.7"/></g><g class="ek"><polygon points="869.1,430 370.6,346.8 367.4,356 364.6,365.2 362.1,374.5 360,383.8 358.3,393.2 357,402.6 356.1,412 355.5,421.4 355.4,430.8 355.6,440.3 356.2,449.7 357.2,459.1 358.6,468.5 360.4,477.8"/><polygon points="819.1,574.7 393.3,382.5 385.5,390.3 378.2,398.4 371.1,406.5 364.4,414.8 358,423.2 352,431.7 346.3,440.4 341,449.1 336,457.9 331.4,466.8 327.1,475.8 323.3,484.9 319.8,494 316.7,503.2"/><polygon points="985.5,551 936.9,466.3 926.6,469.2 916.8,472.7 907.4,476.8 898.6,481.3 890.3,486.3 882.7,491.8 875.8,497.6 869.6,503.8 864.2,510.4 859.6,517.2 855.9,524.2 853,531.4 851.1,538.8 850,546.2"/><polygon points="517.8,729.1 636.6,823.9 649.2,816.1 660.6,807.6 670.8,798.5 679.7,788.8 687.3,778.5 693.3,767.9 697.9,756.9 701,745.7 702.5,734.3 702.5,722.9 700.8,711.5 697.6,700.3 692.9,689.4 686.7,678.7"/><polygon points="872,741.4 783.8,790.9 789.4,795.1 795.4,798.9 801.8,802.5 808.6,805.7 815.7,808.6 823.1,811.1 830.7,813.3 838.6,815.1 846.7,816.6 854.8,817.6 863.1,818.2 871.4,818.4 879.7,818.3 888,817.7"/><polygon points="1138.9,860.3 1258.5,880.2 1260.5,873.6 1261.8,866.9 1262.2,860.1 1261.7,853.3 1260.4,846.6 1258.3,839.9 1255.4,833.4 1251.7,827.1 1247.3,821 1242.1,815.2 1236.2,809.7 1229.7,804.5 1222.5,799.7 1214.8,795.3"/><path d="M869.1 405.5L869.1 430"/><path d="M819.1 550.2L819.1 574.7"/><path d="M985.5 526.5L985.5 551"/><path d="M517.8 704.6L517.8 729.1"/><path d="M872 717L872 741.4"/><path d="M1138.9 835.9L1138.9 860.3"/><circle cx="869.1" cy="405.5" r="9"/><circle cx="819.1" cy="550.2" r="9"/><circle cx="985.5" cy="526.5" r="9"/><circle cx="517.8" cy="704.6" r="9"/><circle cx="872" cy="717" r="9"/><circle cx="1138.9" cy="835.9" r="9"/></g><g class="en"><polygon points="1111.3,258.3 1204.9,338.4 1214.5,333 1223.3,327.1 1231.4,320.7 1238.6,313.9 1245,306.7 1250.5,299.2 1255.1,291.4 1258.7,283.4 1261.2,275.2 1262.8,266.9 1263.4,258.5 1262.9,250.2 1261.4,241.8 1258.8,233.6"/><polygon points="1195.6,240.2 1064,218.3 1061.7,225.6 1060.4,233 1059.9,240.5 1060.4,247.9 1061.8,255.3 1064.1,262.6 1067.3,269.8 1071.4,276.7 1076.3,283.4 1082,289.8 1088.5,295.9 1095.7,301.6 1103.6,306.9 1112.1,311.7"/><polygon points="1182.4,628 1324.1,611.3 1321.4,603.1 1317.6,595 1312.8,587.3 1307,579.8 1300.3,572.8 1292.6,566.1 1284.2,559.9 1274.9,554.2 1265,549.1 1254.4,544.6 1243.2,540.7 1231.6,537.5 1219.7,535 1207.4,533.2"/><polygon points="862.3,602.5 903.7,545.6 898.8,544.1 893.7,542.8 888.5,541.7 883.3,540.8 878,540.1 872.6,539.6 867.2,539.3 861.8,539.2 856.4,539.4 851,539.7 845.6,540.2 840.3,541 835.1,541.9 829.9,543.1"/><polygon points="811,771.5 712,676.9 698.4,684 685.9,691.9 674.7,700.7 664.8,710.1 656.4,720.1 649.5,730.7 644.3,741.6 640.6,752.9 638.7,764.3 638.5,775.9 640,787.3 643.2,798.6 648.1,809.7 654.6,820.3"/><path d="M1111.3 233.8L1111.3 258.3"/><path d="M1195.6 215.8L1195.6 240.2"/><path d="M1182.4 603.5L1182.4 628"/><path d="M862.3 578.1L862.3 602.5"/><path d="M811 747.1L811 771.5"/><circle cx="1111.3" cy="233.8" r="9"/><circle cx="1195.6" cy="215.8" r="9"/><circle cx="1182.4" cy="603.5" r="9"/><circle cx="862.3" cy="578.1" r="9"/><circle cx="811" cy="747.1" r="9"/></g><rect class="con" x="1204.7" y="272.7" width="20" height="20"/></svg></div></div>
+    <div class="out"><div class="feeds"><figure style="--i:0"><img src="cam-bridge.jpg" loading="lazy" alt="Bridge, seen from its camera"><figcaption>Bridge</figcaption></figure><figure style="--i:1"><img src="cam-deck.jpg" loading="lazy" alt="Working deck, seen from its camera"><figcaption>Working deck</figcaption></figure><figure style="--i:2"><img src="cam-winch.jpg" loading="lazy" alt="Winch deck, seen from its camera"><figcaption>Winch deck</figcaption></figure><figure style="--i:3"><img src="cam-mess.jpg" loading="lazy" alt="Mess room, seen from its camera"><figcaption>Mess room</figcaption></figure><figure style="--i:4"><img src="cam-engine.jpg" loading="lazy" alt="Engine room, seen from its camera"><figcaption>Engine room</figcaption></figure><figure style="--i:5"><img src="cam-control.jpg" loading="lazy" alt="Control room, seen from its camera"><figcaption>Control room</figcaption></figure></div></div>
+   </div>
+   <div class="edge" aria-hidden="true"></div>
+  </div>
+  <div class="rail"><div class="fill"></div><div class="knob" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg></div><input type="range" min="0" max="4" step="0.01" value="0" id="pt" aria-label="Project stage" aria-valuetext="Scope"></div>
+  <div class="tabs st" id="st" role="group" aria-label="Project stages"><button aria-pressed="true"><b>Scope</b><span>Turn a fleet standard into a room-by-room requirement.</span></button><button aria-pressed="false"><b>Assess</b><span>Test it against the existing design. Keep what works, name the gaps.</span></button><button aria-pressed="false"><b>Design</b><span>Place each camera and route every cable to one console.</span></button><button aria-pressed="false"><b>Align</b><span>One report that owner, yard and vendor can decide on.</span></button><button aria-pressed="false"><b>Go live</b><span>Install, commission and hand over. Every space on one screen.</span></button></div>
+  <p class="now" id="now">Turn a fleet standard into a room-by-room requirement.</p>
+ </div>
+ <div class="two">
+  <article><img src="work-bridge.jpg" loading="lazy" alt="Cutaway of a vessel bridge and officer deck, screens lit at dusk"><h3>Fleet digitalization</h3><p>One technology programme across 60+ vessels at Wintermar Offshore Marine, from connectivity to daily operations.</p></article>
+  <article><img src="work-prop.jpg" loading="lazy" alt="Twin propellers and rudders under the stern"><h3>Engine monitoring</h3><p>One view for a fleet with many engine makes, both electronic and mechanical.</p></article>
  </div>
 </section>
 <section class="rec" id="expertise">
  <h2>5+ years in project management, with a marine engineer’s eye.</h2>
  <div class="ex">
   <div><h3>Marine engineering</h3><p>Shipyard, tanker and offshore experience, applied to every system that goes on board.</p></div>
-  <div><h3>Programme delivery</h3><p>Scope, vendors, schedule and rollout, led across a fleet of 60+ vessels.</p></div>
+  <div><h3>Programme delivery</h3><p>Scope, schedule, cost, risk and vendors, managed from first requirement to handover.</p></div>
   <div><h3>Digital products and AI</h3><p>Dashboards, AI reporting and the online store behind <a href="https://garasi3d.com">Garasi3D</a>.</p></div>
  </div>
- <p class="edu"><span><b>University of Sydney</b> Master of Project Management, LPDP scholar</span><span><b>ITS Surabaya</b> Marine Engineering</span></p>
+ <p class="edu"><span><b>University of Sydney</b> Master of Project Management, LPDP scholar</span><span><b>ITS Surabaya and Hochschule Wismar, Germany</b> Marine Engineering, double degree</span></p>
 </section>
 </main>
 <footer>
  <div class="end"><div><h2>Have a fleet to connect?</h2><p>Or a data, AI or 3D programme ashore. Let’s talk, in English or Bahasa Indonesia.</p></div><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a></div>
- <p class="fine"><span>© 2026 Muhammad Naufal Ramadhan. Views are my own.</span><span>Vessel shown is a concept model: 70 m AHTS, 3,008 parts.</span></p>
+ <p class="fine"><span>© 2026 Muhammad Naufal Ramadhan. Views are my own.</span><span>Vessel and project shown are illustrative: concept 70 m AHTS, 3,008 parts.</span></p>
 </footer>
 <script>
 const ship=document.getElementById("ship"),wipe=document.getElementById("wipe"),tabs=[...document.querySelectorAll("#tabs button")];let pin=0,touched=0;
@@ -171,6 +248,19 @@ const rest=innerWidth<=900?52:33;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)set(rest);
 else{set(100);const go=()=>{let t0;const f=t=>{if(touched)return;t0??=t;const k=Math.min(1,(t-t0)/2300),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;set(100-(100-rest)*e);k<1&&requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),450)};
  Promise.all([...ship.querySelectorAll(".a0,.a1")].map(i=>i.decode().catch(()=>{}))).then(go)}
+const pm=document.getElementById("pm"),pt=document.getElementById("pt"),sb=[...document.querySelectorAll("#st button")],now=document.getElementById("now"),cl=x=>Math.min(1,Math.max(0,x));let T=0,raf=0,auto=0,idle=1;
+const pa=pm.querySelector(".pa"),pb=pm.querySelector(".pb"),pc=pm.querySelector(".pc");
+function put(t){T=t;const y=pm.style;y.setProperty("--t",t);y.setProperty("--a",cl(t));y.setProperty("--d",cl(t-1));y.setProperty("--r",cl(t-2));y.setProperty("--l",cl(t-3));
+ pa.style.opacity=1-cl((t-1.2)*4);pb.style.opacity=cl((t-1.4)*4)*(1-cl((t-2.2)*4));pc.style.opacity=cl((t-2.4)*4);pt.value=t;
+ const n=Math.round(t);if(sb[n].getAttribute("aria-pressed")!=="true"){sb.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));now.textContent=sb[n].querySelector("span").textContent;pt.setAttribute("aria-valuetext",sb[n].querySelector("b").textContent)}}
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function glide(to,ms,then){cancelAnimationFrame(raf);if(calm){put(to);then&&then();return}const from=T;let t0;const f=q=>{t0??=q;const k=Math.min(1,(q-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;put(from+(to-from)*e);k<1?raf=requestAnimationFrame(f):then&&then()};raf=requestAnimationFrame(f)}
+const stop=()=>{idle=0;clearTimeout(auto);cancelAnimationFrame(raf)};
+pt.addEventListener("input",()=>{stop();put(+pt.value)});pt.addEventListener("change",()=>glide(Math.round(T),260));
+pt.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();stop();glide(Math.min(4,Math.max(0,Math.round(T)+d)),500)}});
+sb.forEach((b,i)=>b.onclick=()=>{stop();glide(i,450+250*Math.abs(i-T))});
+put(0);
+if(!calm)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const step=n=>{auto=setTimeout(()=>idle&&glide(n,1300,()=>n<4&&step(n+1)),n===1?1300:1900)};idle&&step(1)},{threshold:.55}).observe(pm.querySelector(".board"));
 </script>
 </body>
 </html>
