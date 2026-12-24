@@ -4,117 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Naufal Ramadhan | Engineering the connected fleet</title>
-<meta name="description" content="Marine engineer and project manager. Digital programmes across 60+ offshore vessels: connectivity, CCTV, engine monitoring, data and AI.">
+<meta name="description" content="Marine engineer and project manager. Digital programmes across 60+ offshore vessels: connectivity, surveillance, engine monitoring, data and AI.">
 <meta property="og:title" content="Naufal Ramadhan | Engineering the connected fleet">
-<meta property="og:description" content="Marine engineering, project management, data and AI.">
+<meta property="og:description" content="Marine engineering, project delivery, data and AI.">
 <meta property="og:url" content="https://halopal.github.io/">
 <meta property="og:image" content="https://halopal.github.io/og.jpg">
-<meta name="theme-color" content="#dfe5e8">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1d38'/><path d='M4 17h24l-4 8H8z' fill='%23f0562a'/><path d='M17 8h7v7h-7z' fill='white'/></svg>">
+<meta name="theme-color" content="#071325">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23071325'/><path d='M4 17h24l-4 8H8z' fill='%23fa6117'/><path d='M17 8h7v7h-7z' fill='white'/></svg>">
 <link rel="preload" href="mona.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Mona;src:url(mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-:root{--bg:#dfe5e8;--ink:#0e1d38;--soft:#465469;--navy:#0e1d38;--sig:#cb3f10;--glow:#ff6b3d;--rule:#0e1d3830;--pad:clamp(20px,4vw,64px)}
+:root{--deep:#071325;--ink:#0b1b33;--soft:#475468;--pale:#bccbdd;--sig:#cc4309;--glow:#ff7a33;--pad:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Mona,system-ui,sans-serif;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--deep)}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 Mona,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 h1,h2{font-stretch:112%;font-weight:560;letter-spacing:-.034em;text-wrap:balance}
 h1{font-size:clamp(38px,4.35vw,80px);line-height:1.02}
 h2{font-size:clamp(29px,3.1vw,50px);line-height:1.08}
-h3{font-size:19px;line-height:1.3;font-weight:620;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.012em}
 .btn{display:inline-block;padding:12px 20px;border-radius:5px;background:var(--sig);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s}
-.btn:hover{background:#a83009}
+.btn:hover{background:#a93505}
 .txt{font-weight:600;font-size:16px;padding:12px 4px}
-nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:20px var(--pad);font-size:16px;font-weight:560}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:20px var(--pad);font-size:16px;font-weight:560;color:#fff}
 nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
 nav div{display:flex;gap:28px}
 /* hero */
-.hero{position:relative;height:100svh;min-height:660px;max-height:1120px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.say{position:relative;z-index:3;padding:clamp(84px,12.5vh,140px) var(--pad) 0;pointer-events:none}
+.hero{position:relative;height:100svh;min-height:660px;max-height:1120px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#071325 50%,#061122);color:#fff}
+.say{position:relative;z-index:3;padding:clamp(80px,12vh,140px) var(--pad) 0;pointer-events:none}
 .say>*{pointer-events:auto}
 .say h1{max-width:10em}
-.say p{margin-top:16px;max-width:35em;width:min(100%,41vw);color:var(--soft)}
+.say p{margin-top:16px;width:min(100%,40vw);max-width:35em;color:#d6e1ed}
 .act{display:flex;gap:14px;align-items:center;margin-top:20px}
-.ship{--w:36%;position:absolute;z-index:1;bottom:138px;right:max(1vw,calc((100vw - 2300px)/2));width:min(97vw,calc((min(100svh,1120px) - 188px)*2.3333));aspect-ratio:7/3;touch-action:pan-y}
+.ship{--w:33%;position:absolute;z-index:1;bottom:138px;right:max(1vw,calc((100vw - 2300px)/2));width:min(97vw,calc((min(100svh,1120px) - 188px)*2.3333));aspect-ratio:7/3;touch-action:pan-y}
 .ship img,.ship svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.ship .sea{inset:auto;left:-53.3%;top:-74.55%;width:170%;height:212.5%;max-width:none}
 .ship svg{overflow:visible}
 .a0{clip-path:inset(-5% calc(100% - var(--w)) -5% 0)}
 .a1{clip-path:inset(-5% 0 -5% var(--w))}
-.bar{position:absolute;top:61%;bottom:-2%;left:var(--w);width:0;border-left:1.5px solid var(--sig);transition:opacity .3s}
-.bar i{position:absolute;left:-21px;bottom:6%;width:40px;height:40px;border-radius:50%;background:var(--sig);display:grid;place-items:center}
+.bar{position:absolute;top:60%;bottom:-1%;left:var(--w);width:0;border-left:1.5px solid var(--glow);transition:opacity .3s}
+.bar i{position:absolute;left:-21px;bottom:-1%;width:40px;height:40px;border-radius:50%;background:var(--sig);display:grid;place-items:center}
 .bar svg{position:static;width:20px;height:20px}
-.ship input{position:absolute;inset:auto 0 0;width:100%;height:46%;opacity:0;cursor:ew-resize;margin:0;z-index:4}
-.ship input:focus-visible~.bar i{outline:3px solid var(--ink);outline-offset:3px}
+.ship input{position:absolute;inset:auto 0 0;width:100%;height:44%;opacity:0;cursor:ew-resize;margin:0;z-index:4}
+.ship input:focus-visible~.bar i{outline:3px solid #fff;outline-offset:3px}
 .b,.s,.o{opacity:0}
 .sys .a0,.sys .a1,.sys .bar{opacity:0}.sys input{pointer-events:none}
 .sys .b{opacity:1}
 [data-s="1"] .s1,[data-s="2"] .s2,[data-s="3"] .s3,[data-s="4"] .s4{opacity:1}
-.o path{fill:none;stroke:var(--sig);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.o .fl{fill:#f0562a26;stroke-width:2}
+.o path{fill:none;stroke:var(--glow);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.o .fl{fill:#ff7a3330;stroke:none}
 .o .run{stroke-width:9;stroke-dasharray:1 119;animation:run 1.6s linear infinite}
+.o circle{fill:var(--glow);stroke:#071325;stroke-width:4}
+.o text{font:600 30px Mona,sans-serif;fill:#fff;letter-spacing:-.01em}
 @keyframes run{to{stroke-dashoffset:-120}}
 .tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad);height:128px}
-.tabs button{all:unset;box-sizing:border-box;cursor:pointer;border-top:1.5px solid var(--rule);padding:13px 26px 0 0;transition:border-color .25s}
-.tabs button:hover,.tabs button[aria-pressed=true]{border-color:var(--sig)}
-.tabs button:focus-visible{outline:3px solid var(--sig);outline-offset:-3px}
-.tabs b{display:block;font-weight:620;font-size:18px}
-.tabs button[aria-pressed=true] b{color:var(--sig)}
-.tabs span{display:block;color:var(--soft);font-size:15.5px;line-height:1.42;margin-top:2px;max-width:32ch}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;border-top:1.5px solid #ffffff3d;padding:13px 26px 0 0;transition:border-color .25s}
+.tabs button:hover,.tabs button[aria-pressed=true]{border-color:var(--glow)}
+.tabs button:focus-visible{outline:3px solid var(--glow);outline-offset:-3px}
+.tabs b{display:block;font-weight:600;font-size:18px}
+.tabs button[aria-pressed=true] b{color:var(--glow)}
+.tabs span{display:block;color:var(--pale);font-size:15.5px;line-height:1.42;margin-top:2px;max-width:33ch;text-wrap:balance}
 /* work */
-.work{background:#fff;padding:clamp(56px,6.4vw,96px) var(--pad)}
-.wg{display:grid;grid-template-columns:1.28fr 1fr;gap:clamp(28px,4.6vw,76px);margin-top:32px}
-.g3 img{display:block;width:100%;aspect-ratio:2.05;object-fit:cover;object-position:50% 78%;border-radius:6px}
-.g3 .row{display:grid;grid-template-columns:1fr auto;gap:28px;margin-top:20px}
-.work p{color:var(--soft);margin-top:5px;max-width:54ch}
-.nums{display:flex;gap:26px;text-align:right}
-.nums b{display:block;font-size:27px;font-stretch:108%;font-weight:560;letter-spacing:-.03em;line-height:1.15}.nums span{font-size:14.5px;color:var(--soft)}
-.list{display:flex;flex-direction:column;justify-content:space-between}
-.list article{border-top:1.5px solid var(--rule);padding:17px 0 20px;flex:1}
-.list small{display:block;font-size:15px;color:var(--soft)}
-.list a,.g3 a.go{display:inline-block;font-weight:600;font-size:16px;margin-top:8px}
-/* career */
-.navy{background:var(--navy);color:#fff;overflow:hidden}
-.career{padding:clamp(56px,6.4vw,96px) var(--pad) 0}
-.career h2{max-width:21em}
-.gantt{margin-top:34px;--l:minmax(250px,31%)}
-.yr,.gantt li{display:grid;grid-template-columns:var(--l) 1fr}
-.yr div{display:grid;grid-template-columns:repeat(10,1fr);font-size:14.5px;color:#a9b8cf;padding-bottom:7px}
-.gantt ol{list-style:none;padding:0;background:linear-gradient(90deg,#ffffff1f 1px,transparent 1px) 0 0/10% 100%;background-origin:content-box}
-.gantt ol{background:none}
-.gantt li{border-top:1px solid #ffffff1f;align-items:center;min-height:43px}
-.gantt li b{font-weight:560;font-size:16px}.gantt li small{font-size:15px;color:#a9b8cf;margin-left:6px;white-space:nowrap}
-.tr{position:relative;height:43px;background:repeating-linear-gradient(90deg,#ffffff17 0 1px,transparent 1px 10%)}
-.tr i{position:absolute;top:13px;height:17px;border-radius:3px;left:calc(var(--a)/1.2*1%);width:calc((var(--z) - var(--a))/1.2*1%);background:#8fb4dd}
-.sea i{background:var(--glow)}.edu i{background:none;border:1.5px solid #fff}
-.now i{border-radius:3px 0 0 3px}
-.key{display:flex;gap:24px;margin-top:14px;font-size:15px;color:#c8d3e4;flex-wrap:wrap}
-.key span::before{content:"";display:inline-block;width:18px;height:9px;border-radius:2px;margin-right:9px;background:#8fb4dd}
-.key .k1::before{background:var(--glow)}.key .k3::before{background:none;border:1.5px solid #fff}
-footer{position:relative;padding:24px var(--pad) 24px;display:grid;grid-template-columns:1fr 1.45fr;gap:32px;align-items:end}
-footer p{color:#c8d3e4;margin:12px 0 22px;max-width:36ch}
-footer img{width:108%;margin-right:-8%;display:block;height:auto}
-.fine{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:16px;margin:0!important;max-width:none!important;font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.work{background:var(--deep);color:#fff;padding:clamp(52px,5.6vw,88px) var(--pad) clamp(60px,6.4vw,100px)}
+.wg{display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:auto auto;gap:34px clamp(24px,2.6vw,44px);margin-top:32px}
+.wg article{display:flex;flex-direction:column}
+.wg article:first-child{grid-row:1/3}
+.wg img{display:block;width:100%;object-fit:cover;border-radius:6px;aspect-ratio:2.1}
+.wg article:first-child img{flex:1;min-height:0;height:0;aspect-ratio:auto;object-position:42% 60%}
+.wg h3{margin-top:15px}
+.wg p{color:var(--pale);margin-top:4px;max-width:60ch}
+/* record */
+.rec{padding:clamp(60px,6.4vw,100px) var(--pad);display:grid;grid-template-columns:1fr 2.25fr;gap:32px clamp(28px,4.6vw,80px)}
+.rec dl{margin-top:26px}.rec dt{font-weight:600}.rec dd{margin:0 0 14px;color:var(--soft)}
+.rec ol{list-style:none;padding:0}
+.rec li{display:grid;grid-template-columns:1fr 1.32fr 108px;gap:8px 28px;padding:16px 0 17px;border-top:1.5px solid #0b1b3324;align-items:baseline}
+.rec li:first-child{border-color:var(--ink)}
+.rec li b{display:block;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.rec li small{font-size:15.5px;color:var(--soft)}
+.rec li p{color:var(--soft)}.rec li p strong{color:var(--ink);font-weight:600}
+.rec li time{text-align:right;font-size:15.5px;color:var(--soft);white-space:nowrap}
+/* close */
+footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad) 24px;overflow:hidden}
+.end{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.end p{color:var(--pale);margin-top:12px;max-width:44ch}
+.fine{border-top:1px solid #ffffff2b;padding-top:16px;margin-top:clamp(40px,4.4vw,68px);font-size:14px;color:var(--pale);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
 @media(max-width:900px){
  nav div a:not(:last-child){display:none}
  .hero{height:auto;max-height:none;min-height:0;display:block}
- .say{padding-top:92px}.say p{width:auto}
- .ship{position:relative;inset:auto;width:172vw;margin:4px 0 0 -68vw;transition:transform .6s cubic-bezier(.2,.8,.2,1);--w:60%}
- .ship[data-s="2"],.ship[data-s="3"]{transform:translateX(42vw)}
- .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:14px;padding-bottom:26px}
+ .say{padding-top:88px}.say p{width:auto}
+ .ship{position:relative;inset:auto;width:172vw;margin:10px 0 0 -68vw;transition:transform .6s cubic-bezier(.2,.8,.2,1);--w:60%}
+ .ship .sea{top:-130%;height:268%;object-fit:cover;object-position:50% 100%}
+ .ship[data-s="2"]{transform:translateX(12vw)}.ship[data-s="3"]{transform:translateX(24vw)}
+ .o text{display:none}
+ .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:12px;padding-bottom:26px}
  .tabs button{padding:10px 0 16px}.tabs b{font-size:17px}.tabs span{max-width:none;font-size:15px}
- .wg,footer{grid-template-columns:1fr}footer{padding-top:40px}.g3 .row{grid-template-columns:1fr;gap:12px}.nums{text-align:left}
- .gantt{--l:1fr}.yr>span{display:none}.yr,.gantt li{grid-template-columns:1fr}
- .yr div{font-size:12.5px}.gantt li{padding-top:10px}.tr{height:26px;margin-top:4px}.tr i{top:5px;height:12px}
- .gantt li small{white-space:normal;display:block;margin:0}
- footer img{width:128%;margin:0 -28% 0 0;order:-1}
+ .wg,.rec{grid-template-columns:1fr}.wg article:first-child{grid-row:auto}.wg article:first-child img{flex:none;height:auto;aspect-ratio:1.5}
+ .rec li{grid-template-columns:1fr auto;gap:4px 16px}.rec li p{grid-column:1/-1;order:3}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="#top">Naufal Ramadhan</a><div><a href="#work">Work</a><a href="#career">Career</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
+<nav aria-label="Main"><a href="#top">Naufal Ramadhan</a><div><a href="#work">Work</a><a href="#record">Track record</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
 <main>
 <section class="hero" id="top">
  <div class="say">
@@ -123,66 +115,56 @@ footer img{width:108%;margin-right:-8%;display:block;height:auto}
   <div class="act"><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a><a class="txt" href="#work">Selected work</a></div>
  </div>
  <div class="ship" id="ship">
-  <img class="a0" src="line.webp" srcset="line-s.webp 1400w,line.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="Technical drawing of a 70 metre anchor handling tug supply vessel">
-  <img class="a1" src="vessel.webp" srcset="vessel-s.webp 1400w,vessel.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="The same vessel, fully rendered">
-  <img class="b" src="section.webp" srcset="section-s.webp 1400w,section.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
-  <img class="s s1" src="sys1.webp" srcset="sys1-s.webp 1400w,sys1.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
-  <img class="s s2" src="sys2.webp" srcset="sys2-s.webp 1400w,sys2.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
-  <img class="s s3" src="sys3.webp" srcset="sys3-s.webp 1400w,sys3.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
-  <img class="s s4" src="sys4.webp" srcset="sys4-s.webp 1400w,sys4.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
-  <svg class="o s1" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M2137 35A150 150 0 0 1 2137 185M2205 -10A245 245 0 0 1 2205 230M1885 35A150 150 0 0 0 1885 185M1817 -10A245 245 0 0 0 1817 230"/></svg>
-  <svg class="o s2" viewBox="0 0 2800 1200" aria-hidden="true"><path class="fl" d="M1832 470L250 878H1540Z"/></svg>
-  <svg class="o s3" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1246 945V880H1900V590"/><path class="run" d="M1246 945V880H1900V590"/></svg>
-  <svg class="o s4" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1246 945V880H1900V590M1700 780V700H1900M2011 300V520"/><path class="run" d="M1246 945V880H1900V590M1700 780V700H1900M2011 300V520"/></svg>
-  <input type="range" min="0" max="100" value="36" id="wipe" aria-label="Move between the drawing and the finished vessel">
+  <img class="sea" src="sea.webp" srcset="sea-s.webp 1400w,sea.webp 2800w" sizes="165vw" alt="">
+  <img class="a0" src="outside.webp" srcset="outside-s.webp 1400w,outside.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="Offshore support vessel at dusk, seen from the side">
+  <img class="a1" src="inside.webp" srcset="inside-s.webp 1400w,inside.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="The same vessel cut open, with bridge, cabins, winches and engine room lit">
+  <img class="b" src="plan.webp" srcset="plan-s.webp 1400w,plan.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
+  <img class="s s1" src="view1.webp" srcset="view1-s.webp 1400w,view1.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
+  <img class="s s2" src="view2.webp" srcset="view2-s.webp 1400w,view2.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
+  <img class="s s3" src="view3.webp" srcset="view3-s.webp 1400w,view3.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
+  <img class="s s4" src="view4.webp" srcset="view4-s.webp 1400w,view4.webp 2800w" sizes="(max-width:900px) 172vw,97vw" alt="">
+  <svg class="o s1" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M2121 80A130 130 0 0 1 2121 210M2180 48A215 215 0 0 1 2180 242M1901 80A130 130 0 0 0 1901 210M1842 48A215 215 0 0 0 1842 242"/><text x="2370" y="545">Bridge</text></svg>
+  <svg class="o s2" viewBox="0 0 2800 1200" aria-hidden="true">
+   <path class="fl" d="M1836 462L240 880H1530ZM1842 494L2330 590H1960ZM1572 818L1840 890H1640ZM960 912L1510 1082H1010ZM1665 992L1540 1082H1640ZM2466 812L1880 890H2380ZM2352 588L2660 690H2420Z"/>
+   <circle cx="1836" cy="462" r="13"/><circle cx="1842" cy="494" r="13"/><circle cx="1572" cy="818" r="13"/><circle cx="960" cy="912" r="13"/><circle cx="1665" cy="992" r="13"/><circle cx="2466" cy="812" r="13"/><circle cx="2352" cy="588" r="13"/>
+   <text x="2390" y="545">Bridge</text><text x="190" y="742">Working deck</text><text x="1690" y="764">Winch deck</text><text x="2612" y="850">Main deck</text><text x="950" y="1172">Engine room</text><text x="1532" y="1172">Control room</text></svg>
+  <svg class="o s3" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1224 962V911H1890V585"/><path class="run" d="M1224 962V911H1890V585"/><text x="950" y="1172">Engine room</text><text x="1532" y="1172">Control room</text><text x="250" y="1172">Propulsion</text><text x="2210" y="1172">Bow thrusters</text></svg>
+  <svg class="o s4" viewBox="0 0 2800 1200" aria-hidden="true"><path d="M1224 962V911H1890V585M1600 1000V911M2011 315V470"/><path class="run" d="M1224 962V911H1890V585M1600 1000V911M2011 315V470"/><text x="2390" y="545">Bridge</text><text x="1872" y="650" text-anchor="end">Electronics</text><text x="1532" y="1172">Control room</text></svg>
+  <input type="range" min="0" max="100" value="33" id="wipe" aria-label="Move between the vessel exterior and its interior">
   <div class="bar" aria-hidden="true"><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg></i></div>
  </div>
  <div class="tabs" id="tabs" role="group" aria-label="Show a system on the vessel">
-  <button aria-pressed="false"><b>Connectivity</b><span>Starlink across the fleet, keeping ship and shore in step.</span></button>
-  <button aria-pressed="false"><b>Vision</b><span>CCTV on deck, coordinated from vendor to installation.</span></button>
-  <button aria-pressed="false"><b>Engine intelligence</b><span>Readings from mixed engine makes, brought into one view.</span></button>
+  <button aria-pressed="false"><b>Connectivity</b><span>Starlink on board, keeping ship and shore in step.</span></button>
+  <button aria-pressed="false"><b>Surveillance</b><span>Eyes on every critical space, from bridge to engine room.</span></button>
+  <button aria-pressed="false"><b>Engine monitoring</b><span>Mixed engine makes, brought into a single view.</span></button>
   <button aria-pressed="false"><b>Data and AI</b><span>Vessel records refined into dashboards, reports and decisions.</span></button>
  </div>
 </section>
 <section class="work" id="work">
  <h2>Selected work</h2>
  <div class="wg">
-  <article class="g3">
-   <a href="https://garasi3d.com" tabindex="-1" aria-hidden="true"><img src="garasi3d-studio.jpg" alt=""></a>
-   <div class="row"><div><h3>Garasi3D</h3><p>A 3D studio that takes an idea to production files, with a library of about 800 vehicle models. I have worked on its store, pricing, partnerships and systems since 2022.</p><a class="go" href="https://garasi3d.com">Visit garasi3d.com</a></div>
-   <div class="nums"><div><b>4,283</b><span>purchases</span></div><div><b>2,213</b><span>customers</span></div></div></div>
-  </article>
-  <div class="list">
-   <article><h3>Fleet digitalization</h3><small>Wintermar Offshore Marine, 2025 to now</small><p>Starlink, CCTV, engine monitoring and digital operations across 60+ vessels, from vendor coordination to rollout.</p></article>
-   <article><h3>AI project reporting</h3><small>Kerja Beres Pakai AI, launching soon</small><p>A working kit that turns field notes and meeting minutes into a one-page project report.</p><a href="https://halopal.myscalev.com/kelas-ai">Preview the kit</a></article>
-   <article><h3>Warehouse platform</h3><small>Yukbisnis Indonesia, 2021 to 2022</small><p>Led a team of 8 building the management system behind 7 warehouses. Capacity rose 20% at a 95% service level.</p></article>
-  </div>
+  <article><img src="work-bridge.jpg" alt="Cutaway of a vessel bridge and officer deck, screens lit at dusk"><h3>Fleet digitalization</h3><p>One technology programme across 60+ offshore vessels at Wintermar Offshore Marine: connectivity, surveillance, engine monitoring and digital operations. I lead execution, vendors and rollout.</p></article>
+  <article><img src="work-deck.jpg" loading="lazy" alt="Working deck at dusk from a camera above the wheelhouse"><h3>Vessel surveillance</h3><p>Camera angles planned space by space, then coordinated through installation.</p></article>
+  <article><img src="work-prop.jpg" loading="lazy" alt="Twin propellers and rudders under the stern"><h3>Engine monitoring</h3><p>One system for a fleet with many engine makes, both electronic and mechanical.</p></article>
  </div>
 </section>
-<div class="navy">
-<section class="career" id="career">
- <h2>I read the engine room, run the project and build the tools.</h2>
- <div class="gantt">
-  <div class="yr" aria-hidden="true"><span></span><div><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
-  <ol>
-   <li class="sea"><div><b>Marine engineering</b> <small>ITS, shipyard and tanker fleet</small></div><div class="tr"><i style="--a:7;--z:9"></i><i style="--a:18;--z:25"></i></div></li>
-   <li class="sea"><div><b>Project Officer</b> <small>Djakarta Lloyd</small></div><div class="tr"><i style="--a:27;--z:40"></i></div></li>
-   <li><div><b>Product Manager</b> <small>Yukbisnis Indonesia</small></div><div class="tr"><i style="--a:50;--z:69"></i></div></li>
-   <li class="now"><div><b>Project Specialist</b> <small>Garasi3D</small></div><div class="tr"><i style="--a:60;--z:120"></i></div></li>
-   <li class="edu"><div><b>Master of Project Management</b> <small>Sydney, LPDP</small></div><div class="tr"><i style="--a:73;--z:90"></i></div></li>
-   <li><div><b>Project Analyst</b> <small>ITPC Sydney</small></div><div class="tr"><i style="--a:77;--z:90"></i></div></li>
-   <li class="sea now"><div><b>Project Management Office</b> <small>Wintermar</small></div><div class="tr"><i style="--a:96;--z:120"></i></div></li>
-  </ol>
-  <div class="key"><span class="k1">Marine</span><span>Product, trade and digital</span><span class="k3">Study</span></div>
- </div>
+<section class="rec" id="record">
+ <div><h2>Trained in marine engineering. Proven in delivery.</h2>
+  <dl><dt>Master of Project Management</dt><dd>University of Sydney, LPDP scholar</dd><dt>Bachelor of Marine Engineering</dt><dd>Institut Teknologi Sepuluh Nopember</dd></dl></div>
+ <ol>
+  <li><div><b>Wintermar Offshore Marine</b><small>Project Management Office</small></div><p>Technology programme across <strong>60+ offshore vessels</strong>.</p><time>2025 to now</time></li>
+  <li><div><b>Garasi3D</b><small>Project Specialist</small></div><p><strong>4,283 purchases from 2,213 customers</strong> for a 3D model studio whose online store I built and manage. <a href="https://garasi3d.com">garasi3d.com</a></p><time>2022 to now</time></li>
+  <li><div><b>ITPC Sydney</b><small>Project Analyst, Trade Relations</small></div><p>Helped facilitate over <strong>USD 427,000</strong> in trade at the Melbourne International Coffee Expo.</p><time>2023 to 2024</time></li>
+  <li><div><b>Yukbisnis Indonesia</b><small>Product and Project Manager</small></div><p>Led a team of 8 and <strong>7 warehouses at a 95% service level</strong>, raising capacity by 20%.</p><time>2021 to 2022</time></li>
+  <li><div><b>Djakarta Lloyd</b><small>Project Officer</small></div><p>Ran <strong>six coal shipments a month</strong>, from freight cost to final billing.</p><time>2019 to 2020</time></li>
+  <li><div><b>Pertamina Shipping, Janata Marina Indah</b><small>Marine engineering</small></div><p>Tanker maintenance, docking support and shipyard repair.</p><time>2017 to 2018</time></li>
+ </ol>
 </section>
+</main>
 <footer>
- <div><h2>Have a fleet to connect?</h2><p>Or a data, AI or 3D programme ashore. Let’s talk, in English or Bahasa Indonesia.</p><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a></div>
- <img src="cutaway.webp" srcset="cutaway-s.webp 1400w,cutaway.webp 2800w" sizes="(max-width:900px) 128vw,62vw" width="2800" height="1200" loading="lazy" alt="Cutaway of the vessel showing engine room, winches, cabins and bridge">
+ <div class="end"><div><h2>Have a fleet to connect?</h2><p>Or a data, AI or 3D programme ashore. Let’s talk, in English or Bahasa Indonesia.</p></div><a class="btn" href="https://www.linkedin.com/in/mnaufalramadhan11/">Start a conversation</a></div>
  <p class="fine"><span>© 2026 Muhammad Naufal Ramadhan. Views are my own.</span><span>Vessel shown is a concept model: 70 m AHTS, 3,008 parts.</span></p>
 </footer>
-</div>
-</main>
 <script>
 const ship=document.getElementById("ship"),wipe=document.getElementById("wipe"),tabs=[...document.querySelectorAll("#tabs button")];let pin=0,touched=0;
 const set=v=>{ship.style.setProperty("--w",v+"%");wipe.value=v};
@@ -190,9 +172,9 @@ const show=n=>{ship.classList.toggle("sys",n>0);n?ship.dataset.s=n:delete ship.d
 wipe.addEventListener("input",()=>{touched=1;set(wipe.value)});
 tabs.forEach((b,i)=>{b.onclick=()=>{pin=pin===i+1?0:i+1;tabs.forEach((t,j)=>t.setAttribute("aria-pressed",pin===j+1));show(pin)};
  b.onpointerenter=e=>{if(e.pointerType==="mouse")show(i+1)};b.onpointerleave=e=>{if(e.pointerType==="mouse")show(pin)}});
-const rest=innerWidth<=900?66:36;
+const rest=innerWidth<=900?52:33;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)set(rest);
-else{set(100);const go=()=>{let t0;const f=t=>{if(touched)return;t0??=t;const k=Math.min(1,(t-t0)/1900),e=1-Math.pow(1-k,4);set(100-(100-rest)*e);k<1&&requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),350)};
+else{set(100);const go=()=>{let t0;const f=t=>{if(touched)return;t0??=t;const k=Math.min(1,(t-t0)/2300),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;set(100-(100-rest)*e);k<1&&requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),450)};
  Promise.all([...ship.querySelectorAll(".a0,.a1")].map(i=>i.decode().catch(()=>{}))).then(go)}
 </script>
 </body>
