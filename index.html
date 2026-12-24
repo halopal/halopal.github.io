@@ -75,15 +75,14 @@ nav div{display:flex;gap:28px}
 .wg h3{margin-top:15px}
 .wg p{color:var(--pale);margin-top:4px;max-width:60ch}
 /* record */
-.rec{padding:clamp(60px,6.4vw,100px) var(--pad);display:grid;grid-template-columns:1fr 2.25fr;gap:32px clamp(28px,4.6vw,80px)}
-.rec dl{margin-top:26px}.rec dt{font-weight:600}.rec dd{margin:0 0 14px;color:var(--soft)}
-.rec ol{list-style:none;padding:0}
-.rec li{display:grid;grid-template-columns:1fr 1.32fr 108px;gap:8px 28px;padding:16px 0 17px;border-top:1.5px solid #0b1b3324;align-items:baseline}
-.rec li:first-child{border-color:var(--ink)}
-.rec li b{display:block;font-weight:600;font-size:18px;letter-spacing:-.01em}
-.rec li small{font-size:15.5px;color:var(--soft)}
-.rec li p{color:var(--soft)}.rec li p strong{color:var(--ink);font-weight:600}
-.rec li time{text-align:right;font-size:15.5px;color:var(--soft);white-space:nowrap}
+.rec{padding:clamp(56px,6vw,92px) var(--pad) clamp(44px,4.4vw,68px)}
+.rec h2{font-size:clamp(32px,4vw,66px);max-width:17em;line-height:1.05}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(28px,4vw,64px);margin-top:clamp(32px,3.4vw,52px)}
+.ex>div{border-top:1.5px solid var(--ink);padding-top:16px}
+.ex h3{font-size:23px;letter-spacing:-.02em}
+.ex p{color:var(--soft);margin-top:6px;max-width:36ch;text-wrap:pretty}
+.edu{display:flex;flex-wrap:wrap;gap:6px 44px;margin-top:clamp(32px,3.2vw,48px);font-size:16px;color:var(--soft)}
+.edu b{color:var(--ink);font-weight:600;margin-right:6px}
 /* close */
 footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad) 24px;overflow:hidden}
 .end{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
@@ -99,14 +98,13 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
  .o text{display:none}
  .tabs{grid-template-columns:1fr 1fr;column-gap:18px;height:auto;margin-top:12px;padding-bottom:26px}
  .tabs button{padding:10px 0 16px}.tabs b{font-size:17px}.tabs span{max-width:none;font-size:15px}
- .wg,.rec{grid-template-columns:1fr}.wg article:first-child{grid-row:auto}.wg article:first-child img{flex:none;height:auto;aspect-ratio:1.5}
- .rec li{grid-template-columns:1fr auto;gap:4px 16px}.rec li p{grid-column:1/-1;order:3}
+ .wg,.ex{grid-template-columns:1fr}.wg article:first-child{grid-row:auto}.wg article:first-child img{flex:none;height:auto;aspect-ratio:1.5}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="#top">Naufal Ramadhan</a><div><a href="#work">Work</a><a href="#record">Track record</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
+<nav aria-label="Main"><a href="#top">Naufal Ramadhan</a><div><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="https://www.linkedin.com/in/mnaufalramadhan11/">LinkedIn</a></div></nav>
 <main>
 <section class="hero" id="top">
  <div class="say">
@@ -148,17 +146,14 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,5vw,80px) var(--pad)
   <article><img src="work-prop.jpg" loading="lazy" alt="Twin propellers and rudders under the stern"><h3>Engine monitoring</h3><p>One system for a fleet with many engine makes, both electronic and mechanical.</p></article>
  </div>
 </section>
-<section class="rec" id="record">
- <div><h2>Trained in marine engineering. Proven in delivery.</h2>
-  <dl><dt>Master of Project Management</dt><dd>University of Sydney, LPDP scholar</dd><dt>Bachelor of Marine Engineering</dt><dd>Institut Teknologi Sepuluh Nopember</dd></dl></div>
- <ol>
-  <li><div><b>Wintermar Offshore Marine</b><small>Project Management Office</small></div><p>Technology programme across <strong>60+ offshore vessels</strong>.</p><time>2025 to now</time></li>
-  <li><div><b>Garasi3D</b><small>Project Specialist</small></div><p><strong>4,283 purchases from 2,213 customers</strong> for a 3D model studio whose online store I built and manage. <a href="https://garasi3d.com">garasi3d.com</a></p><time>2022 to now</time></li>
-  <li><div><b>ITPC Sydney</b><small>Project Analyst, Trade Relations</small></div><p>Helped facilitate over <strong>USD 427,000</strong> in trade at the Melbourne International Coffee Expo.</p><time>2023 to 2024</time></li>
-  <li><div><b>Yukbisnis Indonesia</b><small>Product and Project Manager</small></div><p>Led a team of 8 and <strong>7 warehouses at a 95% service level</strong>, raising capacity by 20%.</p><time>2021 to 2022</time></li>
-  <li><div><b>Djakarta Lloyd</b><small>Project Officer</small></div><p>Ran <strong>six coal shipments a month</strong>, from freight cost to final billing.</p><time>2019 to 2020</time></li>
-  <li><div><b>Pertamina Shipping, Janata Marina Indah</b><small>Marine engineering</small></div><p>Tanker maintenance, docking support and shipyard repair.</p><time>2017 to 2018</time></li>
- </ol>
+<section class="rec" id="expertise">
+ <h2>5+ years in project management, with a marine engineer’s eye.</h2>
+ <div class="ex">
+  <div><h3>Marine engineering</h3><p>Shipyard, tanker and offshore experience, applied to every system that goes on board.</p></div>
+  <div><h3>Programme delivery</h3><p>Scope, vendors, schedule and rollout, led across a fleet of 60+ vessels.</p></div>
+  <div><h3>Digital products and AI</h3><p>Dashboards, AI reporting and the online store behind <a href="https://garasi3d.com">Garasi3D</a>.</p></div>
+ </div>
+ <p class="edu"><span><b>University of Sydney</b> Master of Project Management, LPDP scholar</span><span><b>ITS Surabaya</b> Marine Engineering</span></p>
 </section>
 </main>
 <footer>
